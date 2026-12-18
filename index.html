@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,19 +10,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0d0f; --panel:#121518; --panel2:#171b1f; --line:#262c31; --ink:#f2efe9; --muted:#a8adb3; --faint:#6b7178;
-  --amber:#ffb020; --amber2:#ff8a00; --teal:#2ee6c8; --teal-dim:#123a35;
+  --bg:#0b1e4b; --panel:#122a63; --panel2:#1a367a; --line:#2563eb; --ink:#ffffff; --muted:#dbeafe; --faint:#bfdbfe;
+  --amber:#2563eb; --amber2:#60a5fa; --teal:#2563eb; --teal-dim:#1e3a8a;
   --radius:18px;
 }
-html[data-theme="light"]{ --bg:#f4f1ea; --panel:#ffffff; --panel2:#fbf9f4; --line:#e2ddd0; --ink:#16181a; --muted:#5c6066; --faint:#8a8f96; --teal-dim:#d9f5ef; color-scheme:light; }
-html[data-theme="dark"]{ color-scheme:dark; }
+html[data-theme="light"]{ --bg:#0b1e4b; --panel:#122a63; --panel2:#1a367a; --line:#2563eb; --ink:#ffffff; --muted:#dbeafe; --faint:#bfdbfe; --teal:#2563eb; --teal-dim:#1e3a8a; color-scheme:dark; }
+html[data-theme="dark"]{ --bg:#0b1e4b; --panel:#122a63; --panel2:#1a367a; --line:#2563eb; --ink:#ffffff; --muted:#dbeafe; --faint:#bfdbfe; --teal:#2563eb; --teal-dim:#1e3a8a; color-scheme:dark; }
+/* Hero included in the dark pass (Tim, Dec 18): the hero and brand
+   bar sit on the same deep navy family as the rest of the page —
+   no near-black, no teal — with the same light text and blue accents. */
+.hero,.prav-hero,.brandbar{
+  --bg:#0b1e4b; --panel:#122a63; --panel2:#1a367a; --line:#2563eb;
+  --ink:#ffffff; --muted:#dbeafe; --faint:#bfdbfe;
+  --teal:#2563eb; --teal-dim:#1e3a8a;
+  background:#0b1e4b; color:#ffffff;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
 a{color:var(--amber)}
 button{font-family:inherit;cursor:pointer;min-height:44px}
 .mono{font-family:"IBM Plex Mono",monospace}
-.wrap{max-width:1240px;margin:0 auto;padding:0 22px 88px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px 48px}
 
 /* ===== Dark / Light — always starts DARK, big toggle at the very top ===== */
 .theme-bar{position:-webkit-sticky;position:sticky;top:0;z-index:1000;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#000;color:#f2efe9;border:2px solid var(--amber);border-radius:18px;padding:16px 18px;margin:12px 0 4px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer}
@@ -33,34 +42,34 @@ html[data-theme="light"] .theme-bar{background:#16181a;color:#f2efe9}
 .theme-bar-text small{display:block;font-size:14px;line-height:1.45;margin-top:5px;color:#c9cdd2;font-weight:600}
 .theme-switch{display:flex;gap:8px;flex:none;background:#262c31;border:1px solid #3a4249;border-radius:999px;padding:5px}
 .theme-btn{border:none;background:transparent;color:#c9cdd2;border-radius:999px;padding:0 24px;min-height:56px;font-weight:900;font-size:17px;letter-spacing:.01em;white-space:nowrap}
-.theme-btn.is-active{background:var(--amber);color:#161006;box-shadow:0 2px 12px rgba(255,176,32,.4)}
-.theme-btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.theme-btn.is-active{background:var(--amber);color:#161006;box-shadow:0 2px 12px rgba(59,130,246,.4)}
+.theme-btn:focus-visible{outline:3px solid #002e93;outline-offset:2px}
 .theme-bar.is-gone{display:none}
 .theme-bar-text{cursor:pointer}
 .theme-close{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #3a4249;background:#262c31;color:#c9cdd2;font-size:17px;font-weight:900;line-height:1;display:grid;place-items:center;padding:0}
 .theme-close:hover{border-color:var(--amber);color:var(--amber)}
-.theme-close:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.theme-close:focus-visible{outline:3px solid #002e93;outline-offset:2px}
 .theme-backdoor{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 12px;min-height:36px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .theme-backdoor:hover{border-color:var(--amber);color:var(--amber)}
-.theme-backdoor:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.theme-backdoor:focus-visible{outline:3px solid #002e93;outline-offset:2px}
 .theme-backdoor[hidden]{display:none}
 @media(max-width:560px){.theme-switch{width:100%}.theme-btn{flex:1;padding:0 12px}}
 
 /* top shortcut bar */
 .circle-jump-bar{margin:14px 0 2px}
-.circle-jump{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--amber);color:#161006;text-decoration:none;border:2px solid var(--amber);border-radius:18px;padding:16px 18px;box-shadow:0 6px 24px rgba(255,176,32,.28)}
-.circle-jump:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.circle-jump{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--amber);color:#161006;text-decoration:none;border:2px solid var(--amber);border-radius:18px;padding:16px 18px;box-shadow:0 6px 24px rgba(59,130,246,.28)}
+.circle-jump:focus-visible{outline:3px solid #002e93;outline-offset:3px}
 .circle-jump:active{transform:scale(.99)}
 .circle-jump-text{min-width:0}
 .circle-jump-text strong{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(20px,3.6vw,26px);line-height:1.05;letter-spacing:-.01em;display:block;text-transform:uppercase}
-.circle-jump-text small{display:block;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:13.5px;line-height:1.4;margin-top:4px;color:#3a2a00}
+.circle-jump-text small{display:block;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:13.5px;line-height:1.4;margin-top:4px;color:#dbeafe}
 .circle-jump-arrow{width:52px;height:52px;border-radius:50%;background:#161006;color:var(--amber);display:grid;place-items:center;font-size:26px;line-height:1;flex:none;font-weight:900}
 #circleOfTrust{scroll-margin-top:14px}
 .circle-panel:target{box-shadow:0 0 0 3px var(--amber),0 0 0 6px color-mix(in srgb, var(--amber) 25%, transparent)}
 #medusaGrowth{scroll-margin-top:14px}
 .growth-panel:target{box-shadow:0 0 0 3px var(--amber),0 0 0 6px color-mix(in srgb, var(--amber) 25%, transparent)}
 .growth-jump-bar{margin:10px 0 2px}
-.growth-jump{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--panel);color:var(--ink);text-decoration:none;border:2px solid var(--teal);border-radius:18px;padding:16px 18px}
+.growth-jump{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--panel);color:var(--ink);text-decoration:none;border:2px solid #002e93;border-radius:18px;padding:16px 18px}
 .growth-jump:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .growth-jump:active{transform:scale(.99)}
 .growth-jump-text{min-width:0}
@@ -69,7 +78,7 @@ html[data-theme="light"] .theme-bar{background:#16181a;color:#f2efe9}
 .growth-jump-arrow{width:52px;height:52px;border-radius:50%;background:var(--teal);color:#06231e;display:grid;place-items:center;font-size:26px;line-height:1;flex:none;font-weight:900}
 
 /* hero */
-.hero{padding:44px 0 12px}
+.hero{padding:28px 0 8px}
 .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--amber)}
 h1{font-family:Archivo,sans-serif;font-weight:900;line-height:.92;letter-spacing:-.02em;font-size:clamp(44px,9vw,84px);margin:12px 0 10px;text-transform:uppercase}
@@ -81,7 +90,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .hero-caption{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:10px 14px;background:var(--panel);font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.04em}
 
 /* console */
-.console{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.console{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .console-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
 .console-head h2{font-family:Archivo,sans-serif;font-size:20px;margin:0;letter-spacing:-.01em}
 .voice-toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
@@ -90,13 +99,13 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 @media(max-width:760px){.console-body{grid-template-columns:1fr}}
 .orb-side{padding:22px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;background:var(--panel2)}
 @media(max-width:760px){.orb-side{border-right:none;border-bottom:1px solid var(--line)}}
-.orb{width:168px;height:168px;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%, #2a2008 0%, #14100a 55%, #0b0d0f 100%);border:1px solid #3a2f14;cursor:pointer;flex:none}
+.orb{width:168px;height:168px;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%, #0a1a3a 0%, #0a1224 55%, #0b0d0f 100%);border:1px solid #1e3a6e;cursor:pointer;flex:none}
 .orb::before,.orb::after{content:"";position:absolute;border-radius:50%;border:1px solid var(--amber);opacity:.5}
 .orb::before{inset:14px;border-style:dashed;animation:spin 14s linear infinite}
 .orb::after{inset:30px;opacity:.25;animation:spin 9s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.orb.listening::before{animation-duration:1.6s}.orb.listening{box-shadow:0 0 0 6px rgba(255,176,32,.12),0 0 44px rgba(255,176,32,.35)}
-.orb-core{width:74px;height:74px;border-radius:50%;background:var(--amber);display:grid;place-items:center;font-size:30px;box-shadow:0 0 28px rgba(255,176,32,.55);z-index:1}
+.orb.listening::before{animation-duration:1.6s}.orb.listening{box-shadow:0 0 0 6px rgba(59,130,246,.12),0 0 44px rgba(59,130,246,.35)}
+.orb-core{width:74px;height:74px;border-radius:50%;background:var(--amber);display:grid;place-items:center;font-size:30px;box-shadow:0 0 28px rgba(59,130,246,.55);z-index:1}
 .orb-status{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .talk-btn{background:var(--amber);color:#161006;border:none;border-radius:999px;padding:0 22px;font-weight:700;font-size:15px;width:100%}
 .talk-btn:active{transform:scale(.98)}
@@ -110,11 +119,11 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .chat-side{padding:18px;display:flex;flex-direction:column;min-height:340px}
 .log{flex:1;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:380px;padding-right:4px}
 .msg{max-width:88%;padding:11px 13px;border-radius:14px;font-size:14.5px;line-height:1.5}
-.msg.cn{align-self:flex-start;background:var(--teal-dim);border:1px solid color-mix(in srgb, var(--teal) 25%, transparent);border-bottom-left-radius:4px}
-.msg.you{align-self:flex-end;background:#2a2110;border:1px solid #4a3a12;color:#ffe9b0;border-bottom-right-radius:4px}
-html[data-theme="light"] .msg.you{background:#fff3d6;color:#4a3200;border-color:#ecd28a}
+.msg.cn{align-self:flex-start;background:var(--teal-dim);border:1px solid color-mix(in srgb, #002e93 25%, transparent);border-bottom-left-radius:4px}
+.msg.you{align-self:flex-end;background:#0a1a3a;border:1px solid #2b4a8a;color:#dbeafe;border-bottom-right-radius:4px}
+html[data-theme="light"] .msg.you{background:#dbeafe;color:#002e93;border-color:#93c5fd}
 .msg .who{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;display:block;margin-bottom:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;min-height:40px;min-width:0}
 .chip:hover{border-color:var(--amber);color:var(--amber)}
 .inputrow{display:flex;gap:8px;margin-top:12px}
@@ -137,7 +146,7 @@ html[data-theme="light"] .msg.you{background:#fff3d6;color:#4a3200;border-color:
 .rule.wide{grid-column:1/-1}
 
 /* first-run options screen */
-.startup{margin-top:22px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;overflow:hidden}
+.startup{margin-top:14px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;overflow:hidden}
 .startup-head{padding:20px 20px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb, var(--amber) 10%, var(--panel)), var(--panel))}
 .startup-kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .startup-head h2{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(28px,4.5vw,40px);line-height:1;margin:10px 0 8px;letter-spacing:-.02em}
@@ -180,20 +189,20 @@ html[data-theme="light"] .msg.you{background:#fff3d6;color:#4a3200;border-color:
 
 /* listen mode / turn-taking */
 .turn-pill{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.05em;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);background:var(--panel);max-width:100%}
-.tt-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:16px}
+.tt-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:12px}
 .tt-grid>*{min-width:0}
 @media(max-width:760px){.tt-grid{grid-template-columns:1fr}}
 .tt-state{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(20px,3vw,27px);line-height:1.15;margin:0 0 6px}
 .tt-count{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin:0 0 16px;min-height:18px}
 .hold-btn{width:100%;background:#c93a32;color:#fff;border:none;border-radius:14px;padding:0 18px;font-weight:800;font-size:16px;min-height:56px;touch-action:none;user-select:none;-webkit-user-select:none}
 .hold-btn:active,.hold-btn.held{background:#a02a24;transform:scale(.99)}
-.tt-slider{display:block;margin-top:16px;font-size:13.5px;color:var(--muted);line-height:1.55;overflow:visible;padding-bottom:2px}
+.tt-slider{display:block;margin-top:12px;font-size:13.5px;color:var(--muted);line-height:1.55;overflow:visible;padding-bottom:2px}
 .tt-slider b{color:var(--ink)}
 .tt-slider input[type=range]{width:100%;margin-top:8px;accent-color:var(--amber);min-height:32px}
 .tt-tip{font-size:12.5px;color:var(--faint);margin:12px 0 0}
 
 /* cut-in dial */
-.dial-wrap{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}
+.dial-wrap{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}
 .dial-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
 .dial-head b{font-family:Archivo,sans-serif;font-size:16px}
 .dial-value{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;color:var(--amber)}
@@ -207,14 +216,14 @@ html[data-theme="light"] .msg.you{background:#fff3d6;color:#4a3200;border-color:
 /* room voices */
 .demo-box{margin-top:14px;border:1px dashed var(--line);border-radius:12px;padding:13px 15px;background:var(--panel2);font-size:14px;min-height:64px}
 .demo-box .who{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:4px}
-.voice-status{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em;color:var(--teal);border:1px solid color-mix(in srgb, var(--teal) 40%, transparent);border-radius:999px;padding:4px 9px;flex:none}
+.voice-status{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em;color:var(--teal);border:1px solid color-mix(in srgb, #002e93 40%, transparent);border-radius:999px;padding:4px 9px;flex:none}
 .cmd-form select{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:12px 10px;font-size:14px;min-height:48px;font-family:inherit;font-weight:600;flex:1 1 180px;min-width:0;max-width:100%}
 
 /* privacy / connection controls */
-.priv-banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
+.priv-banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
 .priv-banner b{font-family:Archivo,sans-serif;font-size:17px}
 .priv-banner span{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.priv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.priv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
 @media(max-width:760px){.priv-grid{grid-template-columns:1fr}}
 .priv-card.is-dark{border-color:#e5534b;background:linear-gradient(180deg,color-mix(in srgb, #e5534b 8%, var(--panel)), var(--panel))}
 .big-toggle{display:flex;align-items:center;gap:12px;width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:800;font-size:15px;text-align:left;margin:14px 0}
@@ -230,7 +239,7 @@ html[data-theme="light"] .msg.you{background:#fff3d6;color:#4a3200;border-color:
 .dark2-btn{width:100%;border:1.5px solid #16181a;border-radius:14px;padding:0 18px;min-height:56px;font-weight:900;font-size:16px;background:var(--panel2);color:var(--ink);margin:14px 0}
 .dark2-btn[aria-pressed="true"]{background:#16181a;color:#fff;border-color:#e5534b}
 html[data-theme="dark"] .dark2-btn{border-color:var(--line)} html[data-theme="dark"] .dark2-btn[aria-pressed="true"]{background:#000}
-.shutdown-box{margin-top:18px;border:1.5px solid #e5534b;border-radius:14px;padding:16px;background:var(--panel2)}
+.shutdown-box{margin-top:12px;border:1.5px solid #e5534b;border-radius:14px;padding:16px;background:var(--panel2)}
 .shutdown-box h4{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:17px}
 .shutdown-box p{color:var(--muted);font-size:14px;margin:0 0 12px}
 .shutdown-status{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px;background:var(--panel)}
@@ -238,17 +247,18 @@ html[data-theme="dark"] .dark2-btn{border-color:var(--line)} html[data-theme="da
 .wake-btn{margin-top:12px;background:var(--ink);color:var(--bg);border:none;border-radius:999px;padding:0 18px;font-weight:800}
 
 /* sections */
-section{margin-top:72px}
+section{margin-top:36px}
 .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
 .sec-num{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:12px}
 h2.sec{font-family:Archivo,sans-serif;font-size:clamp(26px,4vw,36px);line-height:1.05;margin:0;letter-spacing:-.02em}
-.sec-sub{color:var(--muted);max-width:640px;margin:8px 0 18px}
+h2.sec.market-big{font-size:clamp(34px,5.2vw,50px)}
+.sec-sub{color:var(--muted);max-width:640px;margin:6px 0 12px}
 
 /* wear toggle */
 .seg{display:inline-flex;flex-wrap:wrap;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
 .seg button{border:none;background:transparent;color:var(--muted);border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px}
 .seg button.active{background:var(--amber);color:#161006}
-.wear-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:16px}
+.wear-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:12px}
 @media(max-width:760px){.wear-grid{grid-template-columns:1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .card h3{margin:0 0 8px;font-family:Archivo,sans-serif;font-size:19px}
@@ -257,38 +267,53 @@ h2.sec{font-family:Archivo,sans-serif;font-size:clamp(26px,4vw,36px);line-height
 .hud-scene{position:absolute;inset:0;background:linear-gradient(180deg,#1a2220 0%,#101614 55%,#0a0d0c 100%);display:grid;place-items:center;color:#5a6b66;font-size:12px;letter-spacing:.08em;text-align:center;padding:20px}
 .hud-overlay{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
 .hud-top{display:flex;justify-content:space-between;font-size:11px;color:var(--teal)}
-.hud-mid{align-self:flex-start;background:rgba(6,20,17,.72);border:1px solid rgba(46,230,200,.35);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;max-width:250px}
+.hud-mid{align-self:flex-start;background:rgba(6,20,17,.72);border:1px solid rgba(59,130,246,.45);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;max-width:250px}
 .hud-mid b{color:#fff}
 .hud-bottom{display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;color:var(--teal)}
-.hud-reticle{width:54px;height:54px;border:1px solid rgba(46,230,200,.6);border-radius:50%;margin:0 auto;position:relative}
-.hud-reticle::after{content:"";position:absolute;inset:18px;border:1px solid rgba(46,230,200,.6);border-radius:50%}
+.hud-reticle{width:54px;height:54px;border:1px solid rgba(59,130,246,.65);border-radius:50%;margin:0 auto;position:relative}
+.hud-reticle::after{content:"";position:absolute;inset:18px;border:1px solid rgba(59,130,246,.65);border-radius:50%}
 .spec-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px}
 .spec-list li{display:flex;gap:10px;font-size:14px;color:var(--muted)}
 .spec-list li b{color:var(--ink)}
 .spec-list li::before{content:"—";color:var(--amber);font-weight:800}
 
 /* device link */
-.bt-panel{border-color:var(--teal)}
+.bt-panel{border-color:#002e93}
 .bt-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
 .bt-head p{color:var(--muted);font-size:14.5px;line-height:1.55;max-width:680px}
 .bt-pill{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.07em;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);background:var(--panel2);flex:none;white-space:nowrap}
 .bt-pill.searching{color:var(--amber);border-color:var(--amber)}
-.bt-pill.paired{color:var(--teal);border-color:var(--teal);background:var(--teal-dim)}
-.bt-row{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:16px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.bt-pill.paired{color:var(--teal);border-color:#002e93;background:var(--teal-dim)}
+.bt-row{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .bt-switch-label{flex:1;min-width:0}
 .bt-switch-label strong{display:block;font-size:15.5px;line-height:1.3}
 .bt-switch-label small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
 .bt-switch{transform:scale(1.15);transform-origin:right center}
 .bt-state{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;background:var(--panel);color:var(--muted)}
 .bt-state b{color:var(--ink)}
-.bt-panel.is-paired{border-color:var(--teal);box-shadow:0 0 0 1px color-mix(in srgb, var(--teal) 35%, transparent)}
+.bt-panel.is-paired{border-color:#002e93;box-shadow:0 0 0 1px color-mix(in srgb, #002e93 35%, transparent)}
 .bt-panel.is-searching{border-color:var(--amber)}
+/* Bluetooth settings — Iron Man voice link (replaces the earpiece) */
+.bt-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bt-scan-btn{background:var(--amber);color:#fff;border:1px solid #fff;border-radius:999px;padding:0 20px;font-weight:900;font-size:14.5px;min-height:48px;box-shadow:0 0 18px rgba(37,99,235,.35)}
+.bt-scan-btn:disabled{opacity:.55;cursor:default}
+.bt-ghost-btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 18px;font-weight:800;font-size:14px;min-height:48px}
+.bt-device-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.bt-device{display:flex;gap:12px;align-items:center;justify-content:space-between;border:2.5px solid #2563eb;border-radius:14px;padding:12px 14px;background:linear-gradient(180deg,color-mix(in srgb, #2563eb 14%, var(--panel)), var(--panel));box-shadow:0 0 0 1px rgba(37,99,235,.35),0 0 18px rgba(37,99,235,.22)}
+.bt-device-info{min-width:0}
+.bt-device-info b{display:block;font-size:15px;line-height:1.3}
+.bt-device-info small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.45}
+.bt-device-btn{flex:none;border-radius:999px;padding:0 16px;min-height:44px;font-weight:900;font-size:13.5px;border:1px solid var(--amber);background:var(--amber);color:#fff}
+.bt-device-btn.connected{background:#fff;color:#002e93;border-color:#fff}
+.bt-empty{border:1px dashed #2563eb;border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--muted);background:linear-gradient(180deg,color-mix(in srgb, #2563eb 14%, var(--panel)), var(--panel));margin-top:12px}
+.hud.bt-live{box-shadow:0 0 0 1px rgba(37,99,235,.35),0 0 28px rgba(37,99,235,.35)}
+.hud-reticle.bt-pulse{box-shadow:0 0 24px rgba(96,165,250,.8),inset 0 0 18px rgba(96,165,250,.5)}
 
 /* connect grid */
 .connect-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .count-pill{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 13px}
 .count-pill b{color:var(--amber)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 .dev{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start}
@@ -301,7 +326,7 @@ h2.sec{font-family:Archivo,sans-serif;font-size:clamp(26px,4vw,36px);line-height
 .switch input::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}
 .switch input:checked{background:var(--amber);border-color:var(--amber)}
 .switch input:checked::after{transform:translateX(20px)}
-.switch input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.switch input:focus-visible{outline:2px solid #002e93;outline-offset:2px}
 .switch span{display:none}
 
 /* rules */
@@ -317,7 +342,7 @@ h2.sec{font-family:Archivo,sans-serif;font-size:clamp(26px,4vw,36px);line-height
 .road{border-left:2px solid var(--line);margin-left:8px;padding-left:22px;display:grid;gap:22px}
 .step{position:relative}
 .step::before{content:"";position:absolute;left:-29px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--faint)}
-.step.now::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 5px rgba(255,176,32,.15)}
+.step.now::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 5px rgba(59,130,246,.15)}
 .step h3{margin:0;font-family:Archivo,sans-serif;font-size:18px}
 .step h3 em{font-style:normal;color:var(--amber);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-left:8px}
 .step p{margin:5px 0 0;color:var(--muted);font-size:14.5px;max-width:620px}
@@ -333,7 +358,7 @@ h2.sec{font-family:Archivo,sans-serif;font-size:clamp(26px,4vw,36px);line-height
 .tribute{margin-top:14px;font-size:13.5px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:13px 15px;background:var(--panel2)}
 
 /* everyday: clocks */
-.clock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.clock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
 @media(max-width:860px){.clock-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.clock-grid{grid-template-columns:1fr}}
 .clock-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -341,7 +366,7 @@ h2.sec{font-family:Archivo,sans-serif;font-size:clamp(26px,4vw,36px);line-height
 .clock-card .zone{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .clock-card .time{font-family:Archivo,sans-serif;font-weight:900;font-size:30px;line-height:1.1;margin:4px 0 2px}
 .clock-card .date{font-size:13px;color:var(--muted)}
-.every-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.every-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
 @media(max-width:760px){.every-grid{grid-template-columns:1fr}}
 .cal-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;text-align:center;font-size:13px}
@@ -351,25 +376,25 @@ h2.sec{font-family:Archivo,sans-serif;font-size:clamp(26px,4vw,36px);line-height
 .cal-grid .day.dim{opacity:.35}
 
 /* marketplace + integration + data */
-.market-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.market-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
 @media(max-width:900px){.market-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.market-grid{grid-template-columns:1fr}}
 .market-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 .market-card .ic{font-size:26px}
 .market-card h4{margin:8px 0 4px;font-family:Archivo,sans-serif;font-size:17px}
 .market-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
-.tier-strip{margin-top:14px;background:var(--panel);border:1px solid var(--teal);border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+.tier-strip{margin-top:14px;background:var(--panel);border:1px solid #002e93;border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
 .tier-strip b{font-family:Archivo,sans-serif;font-size:16px}
 .tier-strip span{color:var(--muted);font-size:13.5px}
 .future-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px}
 .future-list li{display:flex;gap:10px;font-size:14.5px;color:var(--muted)}
 .future-list li b{color:var(--ink)}
-.future-list li::before{content:"→";color:var(--teal);font-weight:800;flex:none}
+.future-list li::before{content:"—";color:var(--teal);font-weight:800;flex:none}
 .data-meter{height:14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-top:12px}
 .data-meter i{display:block;height:100%;width:34%;background:var(--teal)}
 
 /* always on */
-.always-banner{margin-top:16px;border:1.5px solid var(--amber);border-radius:22px;padding:22px;background:linear-gradient(180deg,color-mix(in srgb, var(--amber) 10%, var(--panel)), var(--panel))}
+.always-banner{margin-top:12px;border:1.5px solid var(--amber);border-radius:22px;padding:22px;background:linear-gradient(180deg,color-mix(in srgb, var(--amber) 10%, var(--panel)), var(--panel))}
 .always-banner h3{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(24px,4vw,34px);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
 .always-banner p{color:var(--muted);margin:0;max-width:720px;font-size:15px}
 .always-banner p strong{color:var(--ink)}
@@ -377,7 +402,7 @@ h2.sec{font-family:Archivo,sans-serif;font-size:clamp(26px,4vw,36px);line-height
 html[data-theme="light"] .code-line{background:#16181a}
 
 /* read-back list */
-.readback{margin-top:72px;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.readback{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .readback-head{padding:20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .readback-head h2{font-family:Archivo,sans-serif;font-size:clamp(24px,3.5vw,32px);margin:0;letter-spacing:-.02em}
 .read-btn{background:var(--amber);color:#161006;border:none;border-radius:999px;padding:0 20px;font-weight:800;font-size:14.5px}
@@ -387,10 +412,10 @@ html[data-theme="light"] .code-line{background:#16181a}
 .read-cols ol b{color:var(--ink)}
 .read-cols .col2{border-left:1px solid var(--line)}
 @media(max-width:760px){.read-cols .col2{border-left:none;border-top:1px solid var(--line)}}
-footer{margin-top:72px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--faint);font-size:12.5px;font-family:"IBM Plex Mono",monospace}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--faint);font-size:12.5px;font-family:"IBM Plex Mono",monospace}
 
 /* ===== Pravonix AI — Build 009 additions (010 below) ===== */
-.brandbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:26px 0 6px}
+.brandbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:18px 0 4px}
 .logo-lockup{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;min-width:0;max-width:100%}
 .logo-mark{width:72px;height:72px;flex:none}
 .logo-word{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(50px,8.5vw,80px);letter-spacing:.04em;line-height:.95;text-transform:uppercase;min-width:0;overflow-wrap:break-word;color:#002e93;text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff;animation:wordGlow 2.6s ease-in-out infinite}
@@ -402,16 +427,16 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding-top:18px;display
 .logo-word small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:11px;letter-spacing:.32em;color:var(--amber);margin-top:6px;text-transform:uppercase}
 .brand-note{max-width:360px;color:var(--muted);font-size:14px;margin:0}
 .brand-note strong{color:var(--ink)}
-.prav-hero{padding:10px 0 4px}
+.prav-hero{padding:6px 0 2px}
 .prav-hero h1{font-size:clamp(40px,8vw,72px)}
 .hero-row{display:flex;gap:28px;align-items:flex-start}
 .hero-row .hero-copy{flex:1;min-width:0}
 .hero-logo{width:clamp(150px,22vw,212px);height:auto;flex:none;border-radius:24px;margin-top:6px}
 @media (max-width:560px){.hero-row{gap:18px}.hero-logo{width:132px;border-radius:20px}}
-.recog{margin-top:20px;background:var(--panel);border:1.5px solid var(--teal);border-radius:22px;overflow:hidden}
+.recog{margin-top:14px;background:var(--panel);border:1.5px solid #002e93;border-radius:22px;overflow:hidden}
 .recog-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .recog-head h2{font-family:Archivo,sans-serif;font-size:22px;margin:0}
-.recog-badge{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:6px 11px}
+.recog-badge{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--teal);border:1px solid #002e93;border-radius:999px;padding:6px 11px}
 .recog-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
 @media(max-width:760px){.recog-grid{grid-template-columns:1fr}}
 .recog-main{padding:20px;border-right:1px solid var(--line)}
@@ -420,13 +445,14 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding-top:18px;display
 .avatar-ring{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--amber) 28%,var(--panel)),var(--panel2));border:2px solid var(--amber);display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-size:28px;color:var(--amber);flex:none}
 .recog-person h3{margin:0;font-family:Archivo,sans-serif;font-size:24px}
 .recog-person p{margin:4px 0 0;color:var(--muted);font-size:14px}
-.recog-result{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel2);font-size:14.5px;min-height:72px}
+.recog-result{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel2);font-size:14.5px;min-height:72px}
 .recog-result .who{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:5px}
 .recog-tests{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.foundation{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.foundation{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
 @media(max-width:700px){.foundation{grid-template-columns:1fr}}
-.foundation .rule .n{font-size:22px}
-.control-center{margin-top:22px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;overflow:hidden}
+.foundation .rule .n{font-size:22px;color:#002e93;text-shadow:1px 0 0 #fff,-1px 0 0 #fff,0 1px 0 #fff,0 -1px 0 #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
+.foundation .rule.first{border-color:#002e93;background:linear-gradient(180deg,color-mix(in srgb, #002e93 30%, var(--panel)), var(--panel))}
+.control-center{margin-top:14px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;overflow:hidden}
 .cc-head{padding:20px;border-bottom:1px solid var(--line)}
 .cc-head h2{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(26px,4vw,38px);margin:6px 0 8px;line-height:1}
 .cc-head p{color:var(--muted);margin:0;max-width:760px;font-size:15px}
@@ -449,15 +475,16 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding-top:18px;display
 .cc-status b{color:var(--amber)}
 
 /* ===== Build 010 — she learns you · appointments · integration hub ===== */
-.learn-panel{margin-top:22px;background:var(--panel);border:1.5px solid var(--teal);border-radius:22px;padding:20px}
+.learn-panel{margin-top:14px;background:var(--panel);border:1.5px solid #002e93;border-radius:22px;padding:20px}
 .learn-panel h2{font-family:Archivo,sans-serif;font-size:clamp(22px,3.5vw,30px);margin:0 0 8px;letter-spacing:-.01em}
 .learn-panel>p{color:var(--muted);margin:0;max-width:760px;font-size:15px}
 .learn-panel>p strong{color:var(--ink)}
+.learn-panel>p strong,.learn-panel .spec-list li b{color:#002e93}
 .hub-featured{border-color:var(--amber);background:linear-gradient(180deg,color-mix(in srgb, var(--amber) 8%, var(--panel)), var(--panel))}
 .hub-note{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--muted);background:var(--panel2)}
 .hub-note b{color:var(--ink)}
-.appt-quote{background:#0b0d0f;color:#ffe9b0;border:1px solid #4a3a12;border-radius:14px;padding:16px 18px;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(18px,3vw,24px);line-height:1.3}
-html[data-theme="light"] .appt-quote{background:#fff3d6;color:#4a3200;border-color:#ecd28a}
+.appt-quote{background:#0b0d0f;color:#dbeafe;border:1px solid #2b4a8a;border-radius:14px;padding:16px 18px;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(18px,3vw,24px);line-height:1.3}
+html[data-theme="light"] .appt-quote{background:#dbeafe;color:#002e93;border-color:#93c5fd}
 .appt-quote small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
 .appt-types{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .appt-flow{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel2);min-height:120px}
@@ -469,14 +496,14 @@ html[data-theme="light"] .appt-quote{background:#fff3d6;color:#4a3200;border-col
 .appt-steps li.on{color:var(--ink)}
 .appt-steps li.on .st{border-color:var(--amber);color:var(--amber)}
 .appt-steps li.done{color:var(--muted)}
-.appt-steps li.done .st{border-color:var(--teal);background:var(--teal);color:#06231e}
+.appt-steps li.done .st{border-color:#002e93;background:var(--teal);color:#06231e}
 .appt-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .appt-actions button{border-radius:999px;padding:0 16px;font-weight:800;font-size:13.5px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .appt-actions button.primary{background:var(--amber);color:#161006;border-color:var(--amber)}
 .appt-actions button:disabled{opacity:.45;cursor:default}
 
 /* ===== Build 011 — one-app home · tracking links · itinerary ===== */
-.launcher{margin-top:16px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;padding:20px}
+.launcher{margin-top:12px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;padding:20px}
 .launcher h3{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:21px}
 .launcher>p{color:var(--muted);margin:0;font-size:14.5px;max-width:760px}
 .launcher>p strong{color:var(--ink)}
@@ -492,9 +519,9 @@ html[data-theme="light"] .appt-quote{background:#fff3d6;color:#4a3200;border-col
 .track-form{display:grid;gap:8px;margin-top:12px}
 .track-form input,.track-form select{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:12px 13px;font-size:14.5px;min-height:48px;font-family:inherit;width:100%;min-width:0}
 .track-form button{background:var(--amber);color:#161006;border:none;border-radius:12px;padding:0 18px;font-weight:800;min-height:48px}
-.track-link{background:transparent;border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:800;min-height:36px;flex:none;text-decoration:none}
+.track-link{background:transparent;border:1px solid #002e93;color:var(--teal);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:800;min-height:36px;flex:none;text-decoration:none}
 .track-link:hover{background:var(--teal-dim)}
-.hidden-tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em;color:var(--teal);border:1px solid color-mix(in srgb, var(--teal) 40%, transparent);border-radius:999px;padding:4px 9px;flex:none;white-space:nowrap}
+.hidden-tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em;color:var(--teal);border:1px solid color-mix(in srgb, #002e93 40%, transparent);border-radius:999px;padding:4px 9px;flex:none;white-space:nowrap}
 .itin-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0}
 .itin-list li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;align-items:flex-start}
 .itin-list li:first-child{border-top:none}
@@ -503,13 +530,13 @@ html[data-theme="light"] .appt-quote{background:#fff3d6;color:#4a3200;border-col
 .itin-list small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
 
 /* ===== Build 015 — Coinbase + banking through Plaid, in the money corner ===== */
-.coin-panel{margin-top:16px;background:var(--panel);border:1.5px solid var(--teal);border-radius:22px;padding:20px}
+.coin-panel{margin-top:12px;background:var(--panel);border:1.5px solid #002e93;border-radius:22px;padding:20px}
 .coin-panel h3{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:21px}
 .coin-panel>p{color:var(--muted);margin:0;font-size:14.5px;max-width:760px}
 .coin-panel>p strong{color:var(--ink)}
-.coin-save{margin-top:14px;border:1px solid color-mix(in srgb, var(--teal) 45%, transparent);background:var(--teal-dim);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.55}
+.coin-save{margin-top:14px;border:1px solid color-mix(in srgb, #002e93 45%, transparent);background:var(--teal-dim);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.55}
 .coin-save b{color:var(--ink)}
-.coin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.coin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
 @media(max-width:760px){.coin-grid{grid-template-columns:1fr}}
 .coin-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px}
 .coin-card h4{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:17px}
@@ -521,7 +548,7 @@ html[data-theme="light"] .appt-quote{background:#fff3d6;color:#4a3200;border-col
 .coin-watch .wv{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:3px}
 
 /* ===== Build 016 — Worldwide Phone Book ===== */
-.pb-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.pb-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
 @media(max-width:900px){.pb-quick{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.pb-quick{grid-template-columns:1fr}}
 .pb-quick-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;color:var(--ink)}
@@ -529,7 +556,7 @@ html[data-theme="light"] .appt-quote{background:#fff3d6;color:#4a3200;border-col
 .pb-quick-card b{font-family:Archivo,sans-serif;font-size:17px;display:block}
 .pb-quick-card span{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:20px;font-weight:700;display:block;margin:6px 0 2px}
 .pb-quick-card small{color:var(--muted);font-size:12.5px;line-height:1.45;display:block}
-.pb-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;margin-top:16px}
+.pb-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;margin-top:12px}
 @media(max-width:820px){.pb-grid{grid-template-columns:1fr}}
 .pb-dialer{background:var(--panel);border:1.5px solid var(--amber);border-radius:18px;padding:20px}
 .pb-dialer h3{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:20px}
@@ -557,18 +584,18 @@ html[data-theme="light"] .pb-full{background:#16181a}
 .pb-country b{display:block;font-size:14.5px;line-height:1.25}
 .pb-country small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
 .pb-code{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--teal);font-size:15px;white-space:nowrap}
-.pb-use{border:1px solid var(--teal);background:transparent;color:var(--teal);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;min-height:36px;flex:none}
+.pb-use{border:1px solid #002e93;background:transparent;color:var(--teal);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;min-height:36px;flex:none}
 .pb-use:hover{background:var(--teal-dim)}
 .pb-count{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin-top:10px}
 
 /* ===== Build 017 — Health Tracker: steps + always-on monitoring ===== */
-.health-banner{margin-top:16px;border:1.5px solid var(--teal);border-radius:22px;padding:20px;background:linear-gradient(180deg,color-mix(in srgb, var(--teal) 9%, var(--panel)), var(--panel))}
+.health-banner{margin-top:12px;border:1.5px solid #002e93;border-radius:22px;padding:20px;background:linear-gradient(180deg,color-mix(in srgb, var(--teal) 9%, var(--panel)), var(--panel))}
 .health-banner h3{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(22px,3.5vw,30px);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}
 .health-banner p{color:var(--muted);margin:0;max-width:760px;font-size:14.5px}
 .health-banner p strong{color:var(--ink)}
 .health-live{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-.health-live .pill{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;border:1px solid color-mix(in srgb, var(--teal) 45%, transparent);color:var(--teal);border-radius:999px;padding:6px 11px;background:var(--panel2)}
-.health-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:16px}
+.health-live .pill{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;border:1px solid color-mix(in srgb, #002e93 45%, transparent);color:var(--teal);border-radius:999px;padding:6px 11px;background:var(--panel2)}
+.health-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:12px}
 @media(max-width:820px){.health-grid{grid-template-columns:1fr}}
 .step-card{background:var(--panel);border:1.5px solid var(--amber);border-radius:18px;padding:20px}
 .step-card h3{margin:0 0 4px;font-family:Archivo,sans-serif;font-size:20px}
@@ -583,7 +610,7 @@ html[data-theme="light"] .pb-full{background:#16181a}
 .step-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .step-actions button{border-radius:999px;padding:0 15px;font-weight:800;font-size:13.5px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
 .step-actions button.primary{background:var(--amber);color:#161006;border-color:var(--amber)}
-.step-actions button.on{background:var(--teal);color:#06231e;border-color:var(--teal)}
+.step-actions button.on{background:var(--teal);color:#06231e;border-color:#002e93}
 .step-goal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:13.5px;color:var(--muted)}
 .step-goal select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13.5px;min-height:42px;font-family:inherit;font-weight:600}
 .vital-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -598,7 +625,7 @@ html[data-theme="light"] .pb-full{background:#16181a}
 .health-form{display:grid;gap:8px;margin-top:12px}
 .health-form input{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:12px 13px;font-size:14.5px;min-height:48px;font-family:inherit;width:100%;min-width:0}
 .health-form button{background:var(--teal);color:#06231e;border:none;border-radius:12px;padding:0 18px;font-weight:800;min-height:48px}
-.move-card{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.move-card{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .move-card h3{margin:0 0 4px;font-family:Archivo,sans-serif;font-size:19px}
 .move-card p{margin:0;color:var(--muted);font-size:14px;max-width:620px}
 
@@ -607,7 +634,7 @@ html[data-theme="light"] .pb-full{background:#16181a}
 .glucose-actions button{border-radius:999px;padding:0 14px;font-weight:800;font-size:13px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);min-height:40px}
 .glucose-actions button.low{border-color:#e5534b;color:#e5534b}
 .glucose-actions button.high{border-color:var(--amber);color:var(--amber)}
-.emerg-card{margin-top:16px;background:var(--panel);border:1.5px solid #e5534b;border-radius:18px;padding:20px}
+.emerg-card{margin-top:12px;background:var(--panel);border:1.5px solid #e5534b;border-radius:18px;padding:20px}
 .emerg-card h3{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:20px}
 .emerg-card>p{color:var(--muted);margin:0;font-size:14.5px;max-width:760px}
 .emerg-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
@@ -623,53 +650,47 @@ html[data-theme="light"] .credit-score{background:#16181a}
 .teach-steps li .st{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--amber);color:var(--amber);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:11px;flex:none;background:var(--panel);margin-top:1px}
 .teach-steps li b{color:var(--ink)}
 
-/* ===== Build 019 — Cycle & Hormone Awareness ===== */
-.cycle-card{margin-top:16px;background:var(--panel);border:1.5px solid var(--teal);border-radius:18px;padding:20px}
-.cycle-card h3{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:20px}
-.cycle-card>p{color:var(--muted);margin:0;font-size:14.5px;max-width:820px}
-.cycle-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
-@media(max-width:760px){.cycle-grid{grid-template-columns:1fr}}
-.cycle-form{display:grid;gap:8px;margin-top:12px}
-.cycle-form label{font-size:13px;color:var(--muted);font-weight:600;display:grid;gap:6px}
-.cycle-form input,.cycle-form select{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:12px 13px;font-size:14.5px;min-height:48px;font-family:inherit;width:100%;min-width:0}
-.cycle-form button{background:var(--teal);color:#06231e;border:none;border-radius:12px;padding:0 18px;font-weight:800;min-height:48px}
-.cycle-phases{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.cycle-phase{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);background:var(--panel2)}
-.cycle-phase.on{border-color:var(--teal);color:var(--teal);background:var(--teal-dim);font-weight:700}
-.cycle-result{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel2);font-size:14.5px;line-height:1.55;min-height:84px}
-.cycle-result .who{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:5px}
-.cycle-result b{color:var(--ink)}
-
 /* ===== Build 019 — All Messages: One Inbox ===== */
-.inbox-panel{margin-top:16px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;padding:20px}
+.inbox-panel{margin-top:12px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;padding:20px}
 .inbox-panel h3{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:21px}
 .inbox-panel>p{color:var(--muted);margin:0;font-size:14.5px;max-width:820px}
 .inbox-panel>p strong{color:var(--ink)}
 
 /* ===== Build 027 — Email Answering Service: priced, monthly ===== */
-.mailprice-panel{margin-top:16px;background:var(--panel);border:1.5px solid var(--teal);border-radius:22px;padding:20px}
+.mailprice-panel{margin-top:12px;background:var(--panel);border:2.5px solid #2563eb;border-radius:22px;padding:20px;box-shadow:0 0 0 1px rgba(37,99,235,.30),0 0 24px rgba(37,99,235,.18)}
 .mailprice-panel h3{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:21px}
 .mailprice-panel>p{color:var(--muted);margin:0;font-size:14.5px;max-width:820px}
 .mailprice-panel>p strong{color:var(--ink)}
 .mp-card{margin-top:14px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .mp-price{font-family:Archivo,sans-serif;font-weight:900;font-size:40px;line-height:1;color:var(--ink)}
 .mp-per{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--amber);margin-left:6px}
-.mp-math{margin-top:14px;border:1px dashed color-mix(in srgb, var(--teal) 55%, transparent);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;color:var(--muted);background:var(--panel2)}
+.mp-math{margin-top:14px;border:2.5px solid #2563eb;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;color:var(--muted);background:var(--panel2)}
 .mp-math b{color:var(--ink)}
-.mp-buy-row{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.mp-buy-row{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .mp-buy-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--amber);color:#161006;border:none;border-radius:999px;padding:0 24px;font-weight:900;font-size:16px;min-height:56px;text-decoration:none;line-height:1.2;text-align:center}
 .mp-buy-btn:hover{background:var(--amber2)}
-.mp-buy-btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.mp-buy-btn:focus-visible{outline:3px solid #002e93;outline-offset:3px}
 .mp-buy-note{color:var(--muted);font-size:13.5px;line-height:1.5;flex:1 1 220px}
 .mp-buy-note b{color:var(--ink)}
+.mp-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:640px){.mp-split{grid-template-columns:1fr}}
+.mp-option{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.mp-option-free{border:2.5px solid #2563eb;background:linear-gradient(180deg,color-mix(in srgb, #2563eb 14%, var(--panel)), var(--panel));box-shadow:0 0 0 1px rgba(37,99,235,.35),0 0 18px rgba(37,99,235,.22)}
+.mp-option-free .mp-option-label{color:#2563eb}
+.mp-option-business{border:2.5px solid #2563eb;background:linear-gradient(180deg,color-mix(in srgb, #2563eb 14%, var(--panel)), var(--panel));box-shadow:0 0 0 1px rgba(37,99,235,.35),0 0 18px rgba(37,99,235,.22)}
+.mp-option-business .mp-option-label{color:#2563eb}
+.mp-option-label{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:6px}
+.mp-option p{color:var(--muted);font-size:13.5px;line-height:1.5;margin:8px 0 0}
+.mp-option p b{color:var(--ink)}
 
 /* ===== Build 028 — Cross-sell: Blog · Product Discovery · Lead Generation ===== */
-.xsell{margin-top:16px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;padding:20px}
+.xsell{margin-top:12px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;padding:20px}
 .xsell h3{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:21px}
 .xsell>p{color:var(--muted);margin:0;font-size:14.5px;max-width:820px}
 .xsell>p strong{color:var(--ink)}
-.xsell-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-@media(max-width:900px){.xsell-grid{grid-template-columns:1fr}}
+.xsell-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.xsell-card--frontdesk{grid-column:span 2}
+@media(max-width:900px){.xsell-grid{grid-template-columns:1fr}.xsell-card--frontdesk{grid-column:auto}}
 .xsell-card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
 .xsell-card .xs-kicker{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
 .xsell-card h4{margin:0;font-family:Archivo,sans-serif;font-size:19px;line-height:1.2}
@@ -684,38 +705,47 @@ html[data-theme="light"] .credit-score{background:#16181a}
 .xsell-cta{margin-top:auto;padding-top:8px}
 .xsell-cta a{display:inline-flex;align-items:center;justify-content:center;width:100%;background:var(--panel);color:var(--ink);border:1.5px solid var(--amber);border-radius:999px;padding:0 16px;font-weight:800;font-size:14px;min-height:48px;text-decoration:none;text-align:center;line-height:1.25}
 .xsell-cta a:hover{background:var(--amber);color:#161006}
-.xsell-cta a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.xsell-cta a:focus-visible{outline:3px solid #002e93;outline-offset:3px}
+
+/* ===== Build 029 — dropdown price pickers (Blog · Product Discovery · Lead Generation) ===== */
+.xsell-buy{margin-top:auto;padding-top:8px;display:grid;gap:8px}
+.xsell-buy label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.xsell-buy select{width:100%;border:1.5px solid var(--amber);background:var(--panel);color:var(--ink);border-radius:12px;padding:0 12px;font-size:14px;font-weight:600;min-height:48px;font-family:inherit}
+.xsell-buy select:focus-visible{outline:3px solid #002e93;outline-offset:2px}
+.xsell-buy-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;background:#002e93;color:#fff;border:1.5px solid #002e93;border-radius:999px;padding:0 16px;font-weight:800;font-size:14px;min-height:48px;text-decoration:none;text-align:center;line-height:1.25}
+.xsell-buy-btn:hover{background:#2563eb;border-color:#2563eb}
+.xsell-buy-btn:focus-visible{outline:3px solid #002e93;outline-offset:3px}
 
 /* ===== Build 021 — Mental Health Support + Founder Mission ===== */
-.mh-panel{margin-top:16px;background:var(--panel);border:1.5px solid var(--teal);border-radius:22px;padding:20px}
+.mh-panel{margin-top:12px;background:var(--panel);border:1.5px solid #002e93;border-radius:22px;padding:20px}
 .mh-panel h3{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:21px}
 .mh-panel>p{color:var(--muted);margin:0;font-size:14.5px;max-width:840px}
 .mh-panel>p strong{color:var(--ink)}
-.mh-crisis{margin-top:14px;border:1.5px solid #e5534b;border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,color-mix(in srgb, #e5534b 8%, var(--panel)), var(--panel))}
+.mh-crisis{margin-top:14px;border:1.5px solid #002e93;border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,color-mix(in srgb, #2563eb 14%, var(--panel)), var(--panel))}
 .mh-crisis b{font-family:Archivo,sans-serif;font-size:17px;display:block;margin-bottom:4px}
 .mh-crisis p{color:var(--muted);margin:0;font-size:14px;line-height:1.55}
 .mh-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.mh-call{display:inline-flex;align-items:center;justify-content:center;background:#c93a32;color:#fff;border:none;border-radius:12px;padding:0 18px;font-weight:900;font-size:15px;min-height:50px;text-decoration:none}
-.mh-call.secondary{background:var(--teal);color:#06231e}
+.mh-call{display:inline-flex;align-items:center;justify-content:center;background:#002e93;color:#fff;border:none;border-radius:12px;padding:0 18px;font-weight:900;font-size:15px;min-height:50px;text-decoration:none}
+.mh-call.secondary,.mh-call.secondary:visited,.mh-call.secondary:hover,.mh-call.secondary:focus,.mh-call.secondary:active{background:#002e93;color:#fff}
 .mh-call.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
-.mh-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.mh-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
 @media(max-width:760px){.mh-grid{grid-template-columns:1fr}}
 .mh-listen{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}
 .mh-listen h4{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:16px}
 .mh-listen p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
-.founder{margin-top:48px;border:1.5px solid var(--amber);border-radius:22px;padding:26px 24px;background:linear-gradient(180deg,color-mix(in srgb, var(--amber) 9%, var(--panel)), var(--panel))}
+.founder{margin-top:24px;border:1.5px solid var(--amber);border-radius:22px;padding:26px 24px;background:linear-gradient(180deg,color-mix(in srgb, var(--amber) 9%, var(--panel)), var(--panel))}
 .founder .f-kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
 .founder blockquote{margin:14px 0 0;font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(20px,3.2vw,28px);line-height:1.35;letter-spacing:-.01em}
 .founder .f-sign{margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--muted)}
 
 /* ===== Build 022 — Sign-in & Biometrics + Security & Defense ===== */
-.bio-promise{margin-top:16px;border:1.5px solid var(--teal);border-radius:18px;padding:18px 20px;background:linear-gradient(180deg,color-mix(in srgb, var(--teal) 9%, var(--panel)), var(--panel))}
+.bio-promise{margin-top:12px;border:1.5px solid #002e93;border-radius:18px;padding:18px 20px;background:linear-gradient(180deg,color-mix(in srgb, var(--teal) 9%, var(--panel)), var(--panel))}
 .bio-promise b{font-family:Archivo,sans-serif;font-size:clamp(19px,3vw,24px);line-height:1.25;display:block;margin-bottom:6px}
 .bio-promise p{color:var(--muted);margin:0;font-size:14.5px;max-width:820px}
 .bio-promise p strong{color:var(--ink)}
 .bio-steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:7px}
 .bio-steps li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
-.bio-steps li .st{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:11px;flex:none;background:var(--panel);margin-top:1px}
+.bio-steps li .st{width:24px;height:24px;border-radius:50%;border:1.5px solid #002e93;color:var(--teal);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:11px;flex:none;background:var(--panel);margin-top:1px}
 .bio-steps li b{color:var(--ink)}
 .sec-log{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:0;max-height:300px;overflow:auto}
 .sec-log li{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);line-height:1.5}
@@ -723,19 +753,19 @@ html[data-theme="light"] .credit-score{background:#16181a}
 .sec-log .tag{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 9px;flex:none;margin-top:1px;white-space:nowrap}
 .sec-log .tag.blocked{color:#e5534b;border:1px solid color-mix(in srgb, #e5534b 55%, transparent)}
 .sec-log .tag.alert{color:var(--amber);border:1px solid color-mix(in srgb, var(--amber) 55%, transparent)}
-.sec-log .tag.ok{color:var(--teal);border:1px solid color-mix(in srgb, var(--teal) 45%, transparent)}
+.sec-log .tag.ok{color:var(--teal);border:1px solid color-mix(in srgb, #002e93 45%, transparent)}
 .sec-log b{color:var(--ink)}
 .sec-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .sec-stats div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .sec-stats b{display:block;font-family:"IBM Plex Mono",monospace;font-size:19px;color:var(--ink)}
 .sec-stats span{font-size:11px;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace}
-.shield-banner{margin-top:16px;border:1.5px solid var(--amber);border-radius:18px;padding:18px 20px;background:linear-gradient(180deg,color-mix(in srgb, var(--amber) 9%, var(--panel)), var(--panel))}
+.shield-banner{margin-top:12px;border:1.5px solid var(--amber);border-radius:18px;padding:18px 20px;background:linear-gradient(180deg,color-mix(in srgb, var(--amber) 9%, var(--panel)), var(--panel))}
 .shield-banner b{font-family:Archivo,sans-serif;font-size:clamp(19px,3vw,24px);line-height:1.25;display:block;margin-bottom:6px}
 .shield-banner p{color:var(--muted);margin:0;font-size:14.5px;max-width:820px}
 .shield-banner p strong{color:var(--ink)}
 
 /* ===== Build 022 — PC Counter ===== */
-.counter-panel{margin-top:16px;background:var(--panel);border:2px solid var(--amber);border-radius:22px;overflow:hidden}
+.counter-panel{margin-top:12px;background:var(--panel);border:2px solid var(--amber);border-radius:22px;overflow:hidden}
 .counter-head{padding:20px 20px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb, var(--amber) 10%, var(--panel)), var(--panel));display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
 .counter-head h2{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(28px,4.5vw,40px);line-height:1;margin:6px 0 8px;letter-spacing:-.02em}
 .counter-head p{color:var(--muted);margin:0;max-width:720px;font-size:15px}
@@ -779,7 +809,7 @@ html[data-theme="light"] .credit-score{background:#16181a}
 .pc-icon-label b{font-family:Archivo,sans-serif;font-size:16px}
 
 /* ===== Build 023 — Go-Live Checklist ===== */
-.golive{margin-top:16px;background:var(--panel);border:2px solid var(--amber);border-radius:22px;overflow:hidden}
+.golive{margin-top:12px;background:var(--panel);border:2px solid var(--amber);border-radius:22px;overflow:hidden}
 .golive-head{padding:20px 20px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb, var(--amber) 10%, var(--panel)), var(--panel))}
 .golive-head h2{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(28px,4.5vw,40px);line-height:1;margin:8px 0 8px;letter-spacing:-.02em}
 .golive-head p{color:var(--muted);margin:0;max-width:780px;font-size:15px}
@@ -802,14 +832,14 @@ html[data-theme="light"] .credit-score{background:#16181a}
 .gl-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
 .gl-list li{display:flex;gap:11px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;line-height:1.5}
 .gl-box{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:900;flex:none;margin-top:1px;border:1.5px solid var(--line);color:var(--faint);background:var(--panel)}
-.gl-list li.is-done .gl-box{background:var(--teal);border-color:var(--teal);color:#06231e}
+.gl-list li.is-done .gl-box{background:var(--teal);border-color:#002e93;color:#06231e}
 .gl-list li.is-wait .gl-box{background:var(--amber);border-color:var(--amber);color:#161006}
 .gl-list li.is-blocked .gl-box{background:#c93a32;border-color:#c93a32;color:#fff}
 .gl-list li.is-blocked{border-color:color-mix(in srgb, #e5534b 55%, var(--line))}
 .gl-list b{color:var(--ink);display:block;font-size:14px}
 .gl-list span{color:var(--muted);display:block;font-size:13px;margin-top:1px}
 .gl-tag{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:3px 8px;flex:none;margin-top:2px;white-space:nowrap}
-.gl-tag.done{color:var(--teal);border:1px solid color-mix(in srgb, var(--teal) 50%, transparent)}
+.gl-tag.done{color:var(--teal);border:1px solid color-mix(in srgb, #002e93 50%, transparent)}
 .gl-tag.wait{color:var(--amber);border:1px solid color-mix(in srgb, var(--amber) 55%, transparent)}
 .gl-tag.next{color:var(--ink);border:1px solid var(--line);background:var(--panel)}
 .gl-tag.block{color:#ff8a80;border:1px solid color-mix(in srgb, #e5534b 60%, transparent)}
@@ -821,7 +851,7 @@ html[data-theme="light"] .credit-score{background:#16181a}
 .golive-foot .you b{color:var(--amber)}
 
 /* ===== Build 024 — Work Finder ===== */
-.dw-panel{margin-top:16px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;padding:20px}
+.dw-panel{margin-top:12px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;padding:20px}
 .dw-panel h3{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:21px}
 .dw-panel>p{color:var(--muted);margin:0;font-size:14.5px;max-width:840px}
 .dw-panel>p strong{color:var(--ink)}
@@ -843,14 +873,14 @@ html[data-theme="light"] .credit-score{background:#16181a}
 .job-dist{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;color:#161006;background:var(--amber);border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
 .job-meta{display:flex;flex-wrap:wrap;gap:6px}
 .job-meta span{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted);text-transform:uppercase}
-.job-meta span.pay{color:var(--teal);border-color:color-mix(in srgb, var(--teal) 45%, transparent);font-weight:700}
+.job-meta span.pay{color:var(--teal);border-color:color-mix(in srgb, #002e93 45%, transparent);font-weight:700}
 .job-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
 .job-card p b{color:var(--ink)}
 .job-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
 .job-link{display:inline-flex;align-items:center;background:var(--amber);color:#161006;border:none;border-radius:999px;padding:0 16px;font-weight:800;font-size:13.5px;min-height:42px;text-decoration:none}
-.job-short{background:transparent;border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:0 14px;font-weight:800;font-size:13px;min-height:42px}
+.job-short{background:transparent;border:1px solid #002e93;color:var(--teal);border-radius:999px;padding:0 14px;font-weight:800;font-size:13px;min-height:42px}
 .job-short:hover{background:var(--teal-dim)}
-.dw-tools{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.dw-tools{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
 @media(max-width:820px){.dw-tools{grid-template-columns:1fr}}
 .dw-tool{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
 .dw-tool h3{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:19px}
@@ -872,7 +902,7 @@ html[data-theme="light"] .credit-score{background:#16181a}
 .dw-search-row a:hover{border-color:var(--amber);color:var(--amber)}
 
 /* ===== Build 025 — Medusa Talk + Growth stages ===== */
-.talk-panel{margin-top:22px;background:var(--panel);border:1.5px solid var(--teal);border-radius:22px;overflow:hidden}
+.talk-panel{margin-top:14px;background:var(--panel);border:1.5px solid #002e93;border-radius:22px;overflow:hidden}
 .talk-head{padding:20px 20px 16px;border-bottom:1px solid var(--line)}
 .talk-head h2{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(26px,4vw,36px);line-height:1.02;margin:8px 0 8px;letter-spacing:-.02em}
 .talk-head p{color:var(--muted);margin:0;max-width:760px;font-size:15px;line-height:1.55}
@@ -887,11 +917,11 @@ html[data-theme="light"] .credit-score{background:#16181a}
 .talk-log{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow:auto;padding-right:4px}
 .talk-log .msg{max-width:88%}
 .talk-note{font-size:12.5px;color:var(--faint);margin:12px 0 0;line-height:1.55}
-.growth-panel{margin-top:22px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;padding:20px}
+.growth-panel{margin-top:14px;background:var(--panel);border:1.5px solid var(--amber);border-radius:22px;padding:20px}
 .growth-panel h2{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(26px,4vw,36px);line-height:1.02;margin:8px 0 8px;letter-spacing:-.02em}
 .growth-panel>p{color:var(--muted);margin:0;max-width:760px;font-size:15px;line-height:1.55}
 .growth-panel>p strong{color:var(--ink)}
-.growth-now{margin-top:16px;background:var(--panel2);border:1px solid var(--amber);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.growth-now{margin-top:12px;background:var(--panel2);border:1px solid var(--amber);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .growth-now b{font-family:Archivo,sans-serif;font-size:17px}
 .growth-now span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
 .growth-now span b{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:13px}
@@ -901,7 +931,7 @@ html[data-theme="light"] .credit-score{background:#16181a}
 .stage-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
 .stage-item{display:flex;gap:14px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .stage-item.is-now{border-color:var(--amber);background:linear-gradient(180deg,color-mix(in srgb, var(--amber) 8%, var(--panel2)), var(--panel2))}
-.stage-item.is-done{border-color:color-mix(in srgb, var(--teal) 45%, var(--line))}
+.stage-item.is-done{border-color:color-mix(in srgb, #002e93 45%, var(--line))}
 .stage-num{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:12px;color:#161006;background:var(--faint);border-radius:8px;padding:4px 9px;flex:none;margin-top:2px;white-space:nowrap}
 .stage-item.is-now .stage-num{background:var(--amber)}
 .stage-item.is-done .stage-num{background:var(--teal);color:#06231e}
@@ -909,7 +939,7 @@ html[data-theme="light"] .credit-score{background:#16181a}
 .stage-item h3 em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-left:8px}
 .stage-item p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
 .stage-item p b{color:var(--ink)}
-.pace-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.pace-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .pace-row .plabel{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-right:2px}
 .pace-btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:700;font-size:13.5px;min-height:42px}
 .pace-btn.active{background:var(--amber);color:#161006;border-color:var(--amber)}
@@ -924,25 +954,25 @@ html[data-theme="light"] .credit-score{background:#16181a}
 
 /* ===== Build 026 — organizer ===== */
 #medusaLifeHub{scroll-margin-top:14px}
-.lifehub-panel:target{box-shadow:0 0 0 3px var(--teal),0 0 0 6px color-mix(in srgb, var(--teal) 25%, transparent)}
+.lifehub-panel:target{box-shadow:0 0 0 3px #002e93,0 0 0 6px color-mix(in srgb, #002e93 25%, transparent)}
 .lh-jump-bar{margin:10px 0 2px}
-.lh-jump{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--teal);color:#06231e;text-decoration:none;border:2px solid var(--teal);border-radius:18px;padding:16px 18px;box-shadow:0 6px 24px rgba(46,230,200,.22)}
+.lh-jump{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--teal);color:#06231e;text-decoration:none;border:2px solid #002e93;border-radius:18px;padding:16px 18px;box-shadow:0 6px 24px rgba(46,230,200,.22)}
 .lh-jump:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .lh-jump:active{transform:scale(.99)}
 .lh-jump-text{min-width:0}
 .lh-jump-text strong{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(20px,3.6vw,26px);line-height:1.05;letter-spacing:-.01em;display:block;text-transform:uppercase}
 .lh-jump-text small{display:block;font-weight:600;font-size:13.5px;line-height:1.4;margin-top:4px;color:#0b3d34}
 .lh-jump-arrow{width:52px;height:52px;border-radius:50%;background:#06231e;color:var(--teal);display:grid;place-items:center;font-size:26px;line-height:1;flex:none;font-weight:900}
-.lifehub-panel{margin-top:22px;background:var(--panel);border:1.5px solid var(--teal);border-radius:22px;padding:20px}
+.lifehub-panel{margin-top:14px;background:var(--panel);border:1.5px solid #002e93;border-radius:22px;padding:20px}
 .lifehub-panel h2{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(26px,4vw,36px);line-height:1.02;margin:8px 0 8px;letter-spacing:-.02em}
 .lifehub-panel>p{color:var(--muted);margin:0;max-width:760px;font-size:15px;line-height:1.55}
 .lifehub-panel>p strong{color:var(--ink)}
-.lh-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.lh-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .lh-tab{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:700;font-size:13.5px;min-height:44px}
-.lh-tab.active{background:var(--teal);color:#06231e;border-color:var(--teal)}
+.lh-tab.active{background:var(--teal);color:#06231e;border-color:#002e93}
 .lh-tab .cnt{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;background:var(--panel);color:var(--amber);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-left:7px;vertical-align:1px}
 .lh-tab.active .cnt{background:#06231e;color:var(--teal);border-color:#06231e}
-.lh-view{display:none;margin-top:16px}
+.lh-view{display:none;margin-top:12px}
 .lh-view.is-on{display:block}
 .lh-view h3{margin:0 0 4px;font-family:Archivo,sans-serif;font-size:19px}
 .lh-view .lh-sub{color:var(--muted);font-size:14px;margin:0 0 12px;line-height:1.55}
@@ -962,17 +992,17 @@ html[data-theme="light"] .credit-score{background:#16181a}
 .lh-item{display:flex;gap:11px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
 .lh-item.warn{border-color:#e5534b}
 .lh-check{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:transparent;font-size:18px;font-weight:900;flex:none;display:grid;place-items:center;padding:0;min-height:40px}
-.lh-item.done .lh-check{background:var(--teal);color:#06231e;border-color:var(--teal)}
+.lh-item.done .lh-check{background:var(--teal);color:#06231e;border-color:#002e93}
 .lh-item-main{flex:1;min-width:0}
 .lh-title{font-size:14.5px;font-weight:600;line-height:1.4;word-wrap:break-word}
 .lh-item.done .lh-title{text-decoration:line-through;color:var(--muted)}
 .lh-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px;font-size:12.5px;color:var(--muted)}
 .lh-kind{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);border:1px solid color-mix(in srgb, var(--amber) 55%, transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
-.lh-kind.doc{color:var(--teal);border-color:color-mix(in srgb, var(--teal) 45%, transparent)}
+.lh-kind.doc{color:var(--teal);border-color:color-mix(in srgb, #002e93 45%, transparent)}
 .lh-exp{font-family:"IBM Plex Mono",monospace;font-size:11.5px}
 .lh-exp.bad{color:#ff7a72;font-weight:700}
 .lh-actions{display:flex;gap:6px;flex:none;flex-wrap:wrap}
-.lh-act{background:transparent;border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;min-height:36px}
+.lh-act{background:transparent;border:1px solid #002e93;color:var(--teal);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;min-height:36px}
 .lh-act:hover{background:var(--teal-dim)}
 .lh-del{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;min-height:36px}
 .lh-del:hover{border-color:#e5534b;color:#e5534b}
@@ -991,6 +1021,316 @@ html[data-theme="light"] .credit-score{background:#16181a}
 .lh-plan-box ol{margin:10px 0 0;padding-left:22px;color:var(--muted);font-size:14.5px;line-height:1.75}
 .lh-plan-box ol b{color:var(--ink)}
 .lh-big-btn{margin-top:14px;background:var(--amber);color:#161006;border:none;border-radius:999px;padding:0 20px;font-weight:800;font-size:14.5px;min-height:48px}
+
+/* ===== Pravonix blue + white outline — same treatment all the way down =====
+   Every amber/yellow accent is now the header blue #002e93. Headings, numbered
+   labels and card titles carry the wordmark treatment: deep blue letters, a
+   white outline, and the blue glow pop. Filled accents (buttons, badges, active
+   pills — earpiece/glasses toggle included) are blue with white text and a
+   white edge so they stay readable. Body text and layout are untouched. */
+:root{--prav:#002e93}
+/* — large headings: full wordmark treatment — */
+h1,.prav-hero h1,h2.sec,.learn-panel h2,.startup-head h2,.cc-head h2,.counter-head h2,.golive-head h2,.talk-head h2,.growth-panel h2,.lifehub-panel h2,.readback-head h2,.always-banner h3,.health-banner h3,.counter-total-num,.mp-price,.step-big{
+  color:var(--prav);
+  text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,0 0 18px rgba(96,165,250,.55),0 0 36px rgba(59,130,246,.35);
+}
+h1 span{-webkit-text-stroke-color:#fff}
+/* — card titles & medium headings: same treatment, 1px outline — */
+.card h3,.market-card h4,.xsell-card h4,.coin-card h4,.vital h4,.mh-listen h4,.job-card h4,.dev h4,.opt-group h3,.cc-cell h3,.pc-card h3,.dw-tool h3,.lh-view h3,.name-card h3,.rule h3,.step h3,.circle-panel h3,.stage-item h3,.golive-group h3,.inbox-panel h3,.mailprice-panel h3,.xsell h3,.mh-panel h3,.coin-panel h3,.dw-panel h3,.launcher h3,.step-card h3,.pb-dialer h3,.pb-dir h3,.emerg-card h3,.recog-head h2,.console-head h2,.shutdown-box h4,.founder blockquote,.xsell-price,.counter-card .num,.cc-value,.dial-value{
+  color:var(--prav);
+  text-shadow:1px 0 0 #fff,-1px 0 0 #fff,0 1px 0 #fff,0 -1px 0 #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,0 0 14px rgba(96,165,250,.5),0 0 26px rgba(59,130,246,.28);
+}
+/* — numbered labels: rule numbers, section numbers, card numbers — */
+.rule .n,.sec-num,.counter-card .num{letter-spacing:.01em}
+.foundation .rule .n{text-shadow:1px 0 0 #fff,-1px 0 0 #fff,0 1px 0 #fff,0 -1px 0 #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,0 0 14px rgba(96,165,250,.5)}
+/* — small labels, kickers & price accents: blue with a fine white edge + glow —
+   includes the "She listens — and she learns" eyebrow and the per-month /
+   per-business price labels */
+.eyebrow,.startup-kicker,.founder .f-kicker,.logo-word small,.sec-num,.circle-tag,.only-tag,.itin-type,.lh-kind,.coin-watch .wv,.appt-quote small,.demo-box .who,.dw-result .who,.dw-result .big,.step h3 em,.stage-item h3 em,.sec-log .tag.alert,.test-tag.alt,.dw-base .base-tag,.gl-tag.wait,.bt-pill.searching,.mp-per,.xsell-price small,.pb-quick-card span,.pb-badge,.startup-count b,.count-pill b,.cmd-list li b,.shutdown-status b,.growth-now span b,.dw-count b,.lh-count-line b,.cc-status b,.golive-summary span b.wait,.dw-result .under,.glucose-actions button.high,.teach-steps li .st,.appt-steps li.on .st,.recog-badge{
+  -webkit-text-stroke:.35px rgba(255,255,255,.85);
+  text-shadow:0 0 10px rgba(96,165,250,.65),0 0 20px rgba(59,130,246,.3);
+}
+.eyebrow::before{background:var(--prav);box-shadow:0 0 8px rgba(96,165,250,.8)}
+a{-webkit-text-stroke:.3px rgba(255,255,255,.7);text-shadow:0 0 9px rgba(96,165,250,.55)}
+/* — list markers that were amber — */
+.spec-list li::before,.xsell-tiers li::before{color:var(--prav);-webkit-text-stroke:.35px rgba(255,255,255,.85);text-shadow:0 0 10px rgba(96,165,250,.65)}
+/* — filled accents: blue fill, white text, white edge, glow pop — */
+.theme-btn.is-active,.circle-jump,.talk-btn,.cmd-form button,.startup-actions button.primary,.circle-num,.seg button.active,.cal-grid .day.today,.read-btn,.pill-btn.active,.appt-actions button.primary,.track-form button,.pb-call,.pb-filter.active,.step-actions button.primary,.mp-buy-btn,.counter-check-btn,.dw-filter.active,.job-dist,.job-link,.dw-calc-btn,.pace-btn.active,.growth-actions button.primary,.lh-form button.amber,.lh-big-btn,.gl-list li.is-wait .gl-box,.stage-item.is-now .stage-num,.orb-core,.step-bar i,.growth-bar i,.track-form button,.theme-bar-text strong .moon{
+  color:#fff;
+}
+.circle-jump{box-shadow:0 6px 24px rgba(59,130,246,.35)}
+.circle-jump-text small{color:#dbeafe}
+.circle-jump-arrow{background:#fff;color:var(--prav)}
+.mp-buy-btn:hover{color:#fff}
+.xsell-cta a:hover{color:#fff}
+.step-bar i{background:linear-gradient(90deg,var(--prav),var(--amber2))}
+.orb{box-shadow:0 0 44px rgba(59,130,246,.25)}
+.orb.listening{box-shadow:0 0 0 6px rgba(59,130,246,.14),0 0 44px rgba(59,130,246,.4)}
+.avatar-ring{color:var(--prav);-webkit-text-stroke:.5px rgba(255,255,255,.85);text-shadow:0 0 12px rgba(96,165,250,.6)}
+.pc-icon{border-color:var(--prav)}
+.theme-bar{box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 24px rgba(59,130,246,.25)}
+
+/* ===== Box / card body text — one size all the way down =====
+   Tim's proofread: the text inside the boxes and cards felt like a
+   different size in every section (13px here, 13.5px there, 15px in
+   panel intros). Every card/box paragraph, list item and descriptive
+   line is now the page's main card size — 14.5px, the size .card p
+   and .rule p already used. Headings, kickers, tags, prices, big
+   numbers, buttons and form fields keep their own sizes. Text size
+   only — no wording changed. */
+.card p,.rule p,.market-card p,.dev p,.name-card p,.coin-card p,.xsell-card p,.mh-listen p,.mh-crisis p,.cc-cell>p,.counter-card p,.job-card p,.pc-card>p,.dw-tool>p,.vital p,.move-card p,.shutdown-box p,.recog-person p,.step p,.pb-dialer>p,.appt-flow p,
+.startup-head p,.cc-head p,.learn-panel>p,.growth-panel>p,.lifehub-panel>p,.talk-head p,.counter-head p,.golive-head p,.always-banner p,
+.spec-list li,.xsell-tiers li,.appt-steps li,.teach-steps li,.bio-steps li,.gl-list li,.sec-log li,.cmd-list li,.stage-item p,
+.opt-group>p,.opt-row small,.pb-quick-card small,.bt-switch-label small,.clock-card .date,.tier-strip span,.startup-foot div,.itin-list small,.mp-buy-note,.step-goal,.golive-foot div,.job-short,.gl-box,
+.tribute,.hub-note,.coin-watch,.mp-math,.demo-box,.bt-state,.launcher-status,.growth-status,.counter-status,.tile{font-size:14.5px}
+
+/* ===== "She listens — and she learns" box — white outline on its small blue letters =====
+   Tim's proofread: the blue phrases just put in this box are small and hard
+   to read on the dark panel. They get the headings' white outline — the
+   8-direction white text-shadow, 1px version used on card titles — so the
+   blue letters pop. Outline ONLY: no blue glow shadows on these lines.
+   Blue letters only (the eyebrow, the bold phrases in the intro, and the
+   bold list labels) — no teal text is touched, and nothing outside
+   .learn-panel changes. The box's h2 keeps its existing heading treatment. */
+.learn-panel>p strong,
+.learn-panel .spec-list li b{
+  text-shadow:1px 0 0 #fff,-1px 0 0 #fff,0 1px 0 #fff,0 -1px 0 #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;
+}
+
+/* ===== Uniform blue outline — every box/card on the page =====
+   Tim's proofread: some boxes had the blue outline and some did not —
+   a run starting at the Groceries box and continuing down, and the
+   same mismatch scattered all the way down the page. Now every box
+   and card carries the same Pravonix blue (#002e93) outline the
+   highlighted boxes already had, and every teal outline on the page
+   is blue instead (the teal panel borders above were changed in
+   place — no teal outlines remain). Border COLOR only: widths,
+   styles, wording and layout are untouched, so nothing shifts.
+   The emergency shutdown box keeps its red alert border —
+   that red is a warning signal, not the missing highlight.
+   The crisis hotline box is blue like the rest, per Tim's call. */
+/* — the cards/boxes that had the plain grey line — */
+.market-card,.card,.rule,.clock-card,.name-card,.dev,.coin-card,.xsell-card,.mh-listen,.mh-crisis,.mp-card,.vital,.job-card,.dw-tool,.move-card,.pb-quick-card,.pb-dir,.coin-save,.recog-result,.appt-flow,.credit-score,.hud,.tier-strip,.readback,.console,.hero-img,.data-meter{
+  border-color:#002e93;
+}
+/* — inner boxes inside panels — */
+.bt-row,.circle-list li,.cmd-list li,.gl-list li,.lh-item,.lh-stat,.lh-plan-box,.lh-today li,.step-stats div,.sec-stats div,.stage-item,.tile,.mp-math,.hub-note,.tribute,.coin-watch,.demo-box{
+  border-color:#002e93;
+}
+/* — the panels that had the teal outline — restated blue so the
+   treatment is identical everywhere it shows — */
+.mailprice-panel,.mh-panel,.recog,.coin-panel,.health-banner,.bio-promise,.talk-panel,.lifehub-panel,.growth-jump,.lh-jump{
+  border-color:#002e93;
+}
+
+/* ===== Glowy blue tint — EVERY squared box, like the $25.99 email box =====
+   Tim's call (Dec 17, superseding the match-the-plain-box direction):
+   he liked the glowy tint on the $25.99 business-inbox box and said
+   make them ALL like that — every squared box on the whole page gets
+   that tint. So the exact treatment from .mp-option-business /
+   .mp-option-free above — bright blue border, blue-tinted gradient
+   across the top of the box, and the soft blue glow — is now applied
+   to every panel, card and inner box below. The two email boxes keep
+   the look they already had; nothing else is left plain.
+   The emergency shutdown box (.shutdown-box) keeps
+   its red border — that red is a warning signal, not a highlight —
+   but it picks up the same glow so it sits with the rest.
+   The crisis hotline box (.mh-crisis) now takes the same blue
+   treatment as every other box, per Tim's call.
+   Round pills, buttons, form fields, switches and the round orb are
+   not squared boxes, so they are untouched. Text, wording and layout
+   are unchanged; in light mode the same tint reads as a light blue
+   wash on the white boxes. */
+/* — every squared box: tinted background + blue border colour + glow — */
+.console,.startup,.recog,.control-center,.learn-panel,.inbox-panel,.coin-panel,.xsell,.mh-panel,.counter-panel,.readback,.always-banner,.founder,.growth-panel,.lifehub-panel,.talk-panel,.dw-panel,.health-banner,.mailprice-panel,.pb-dialer,.pb-dir,.bio-promise,.shield-banner,.launcher,.golive,.card,.rule,.market-card,.clock-card,.name-card,.dev,.coin-card,.xsell-card,.mh-listen,.mh-crisis,.mp-card,.mp-option,.vital,.job-card,.dw-tool,.move-card,.pb-quick-card,.step-card,.counter-card,.pc-card,.emerg-card,.tile,.lh-stat,.stage-item,.bt-panel,.priv-banner,.tier-strip,.dial-wrap,.coin-save,.recog-result,.appt-flow,.credit-score,.bt-row,.circle-list li,.cmd-list li,.gl-list li,.lh-item,.lh-plan-box,.lh-today li,.step-stats div,.sec-stats div,.growth-now,.demo-box,.launcher-status,.bt-state,.golive-answer,.dw-result{
+  border-color:#2563eb;
+  background:linear-gradient(180deg,color-mix(in srgb, #2563eb 14%, var(--panel)), var(--panel));
+  box-shadow:0 0 0 1px rgba(37,99,235,.35),0 0 18px rgba(37,99,235,.22);
+}
+/* — the big panels and main cards: the full 2.5px bright border, exactly like the email boxes — */
+.console,.startup,.recog,.control-center,.learn-panel,.inbox-panel,.coin-panel,.xsell,.mh-panel,.counter-panel,.readback,.always-banner,.founder,.growth-panel,.lifehub-panel,.talk-panel,.dw-panel,.health-banner,.mailprice-panel,.pb-dialer,.pb-dir,.bio-promise,.shield-banner,.launcher,.golive,.card,.rule,.market-card,.clock-card,.name-card,.dev,.coin-card,.xsell-card,.mh-listen,.mh-crisis,.mp-card,.mp-option,.vital,.job-card,.dw-tool,.move-card,.pb-quick-card,.step-card,.counter-card,.pc-card,.emerg-card,.bt-panel,.priv-banner,.tier-strip{
+  border:2.5px solid #2563eb;
+}
+/* — dashed inner boxes keep their dashed line, but blue, tinted and glowing like the rest — */
+.hub-note,.tribute,.coin-watch,.growth-status,.counter-status,.lh-empty{
+  border-color:#2563eb;
+  background:linear-gradient(180deg,color-mix(in srgb, #2563eb 14%, var(--panel)), var(--panel));
+  box-shadow:0 0 0 1px rgba(37,99,235,.35),0 0 18px rgba(37,99,235,.22);
+}
+/* — the math box under Email Answering: solid line, same vibrant blue as the other bars — */
+.mp-math{
+  border:2.5px solid #2563eb;
+  background:linear-gradient(180deg,color-mix(in srgb, #2563eb 14%, var(--panel)), var(--panel));
+  box-shadow:0 0 0 1px rgba(37,99,235,.35),0 0 18px rgba(37,99,235,.22);
+}
+/* — dark display boxes: keep their dark face, take the blue border + glow — */
+.hud,.appt-quote,.pb-full,.code-line,.hero-img{
+  border-color:#2563eb;
+  box-shadow:0 0 0 1px rgba(37,99,235,.35),0 0 18px rgba(37,99,235,.22);
+}
+/* — red warning box: red border stays, glow added — */
+.shutdown-box{
+  box-shadow:0 0 0 1px rgba(229,83,75,.35),0 0 18px rgba(37,99,235,.22);
+}
+
+/* ===== Teacher box top line — blue with the white outline =====
+   Tim's proofread (Dec 17): in the section right after Mental health
+   support, the Teacher box's top line ("How she teaches") still read
+   yellow to him while the rest of the page's headings are blue with
+   the white outline. That one top line now carries the full heading
+   treatment — page blue #002e93 with the 2px white outline and blue
+   glow the large headings use — so it goes with the rest of the page.
+   ONLY that top line: the yellow/cream bold phrases inside the box's
+   body lines are left exactly as they are. */
+#teacher .card h3{
+  color:#002e93;
+  text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,0 0 18px rgba(96,165,250,.55),0 0 36px rgba(59,130,246,.35);
+}
+
+/* ===== Blue & white finish — the whole page (Tim approved, Dec 18) =====
+   The base is now white / light blue all the way down: white panels,
+   light-blue tinted boxes, deep-blue #002e93 and bright-blue #2563eb
+   for accents, headings and borders, dark navy body text so everything
+   stays readable on the light ground. Every leftover teal accent
+   outside the top hero is blue now — the --teal variable itself points
+   at #2563eb (see :root above), and the hard-coded teal / dark spots
+   are restated here. The hero keeps its teal via the scoped variables
+   at the top of this stylesheet. Colour only: no wording, prices,
+   links, layout or sections changed. The wordmark, the Email
+   Answering panel, the Front Desk card, the tier dropdowns and the
+   mental-health section keep their content and links exactly. */
+/* — dark bars and display boxes become blue / light-blue — */
+.theme-bar{background:#002e93;color:#fff}
+html[data-theme="light"] .theme-bar{background:#002e93;color:#fff}
+.theme-switch{background:#eff6ff;border-color:#93c5fd}
+.theme-btn{color:#002e93}
+.theme-close{background:#eff6ff;border-color:#93c5fd;color:#002e93}
+.theme-close:hover{border-color:#fff;color:#002e93}
+.hud{background:#eff6ff;color:#002e93}
+.hud-scene{background:linear-gradient(180deg,#dbeafe 0%,#eff6ff 55%,#ffffff 100%);color:#475569}
+.hud-mid{background:rgba(255,255,255,.88);border-color:rgba(37,99,235,.45)}
+.hud-mid b{color:#002e93}
+.hud-top,.hud-bottom{color:#2563eb}
+.hero-img{background:#dbeafe}
+.code-line{background:#002e93;color:#ffffff;border-color:#2563eb}
+html[data-theme="light"] .code-line{background:#002e93;color:#ffffff}
+.pb-full{background:#eff6ff}
+html[data-theme="light"] .pb-full{background:#eff6ff}
+.pb-full strong{color:#002e93}
+.credit-score{background:#eff6ff}
+html[data-theme="light"] .credit-score{background:#eff6ff}
+.credit-score strong{color:#002e93}
+.appt-quote{background:#dbeafe;color:#002e93;border-color:#2563eb}
+html[data-theme="light"] .appt-quote{background:#dbeafe;color:#002e93;border-color:#93c5fd}
+.orb{background:radial-gradient(circle at 50% 45%, #2563eb 0%, #002e93 55%, #001a52 100%);border-color:#2563eb}
+.pc-icon{background:#002e93}
+.dark-tag{background:#002e93;color:#fff}
+.dark2-btn{border-color:#002e93}
+.dark2-btn[aria-pressed="true"]{background:#002e93;color:#fff;border-color:#002e93}
+html[data-theme="dark"] .dark2-btn{border-color:#93c5fd}
+html[data-theme="dark"] .dark2-btn[aria-pressed="true"]{background:#002e93;color:#fff}
+/* — grey switch tracks become light blue-grey — */
+.switch input{background:#bfdbfe}
+.big-toggle .track{background:#bfdbfe}
+/* — filled teal accents become blue fill with white text —
+   these were dark-green #06231e lettering on teal; on blue the
+   lettering is white, with a fine white edge where it is small — */
+.growth-jump-arrow,.test-tag,.step-actions button.on,.step-actions button.primary,.health-form button,.teach-form button,.lh-tab.active,.lh-form button,.gl-list li.is-done .gl-box,.stage-item.is-done .stage-num,.appt-steps li.done .st,.dw-calc-btn.teal,.big-toggle[aria-pressed="true"] .track{
+  color:#fff;
+}
+.test-tag,.step-actions button.on,.health-form button,.teach-form button,.lh-tab.active,.lh-form button,.gl-list li.is-done .gl-box,.stage-item.is-done .stage-num,.appt-steps li.done .st{
+  background:#2563eb;border-color:#002e93;
+}
+.big-toggle[aria-pressed="true"] .track{background:#2563eb}
+.growth-jump-arrow{background:#2563eb}
+.lh-jump{background:#2563eb;color:#fff;box-shadow:0 6px 24px rgba(37,99,235,.28)}
+.lh-jump-text small{color:#dbeafe}
+.lh-jump-arrow{background:#fff;color:#002e93}
+.lh-tab.active .cnt{background:#002e93;color:#fff;border-color:#002e93}
+.lh-item.done .lh-check{background:#2563eb;color:#fff;border-color:#002e93}
+.dw-calc-btn.teal{background:#2563eb}
+/* — teal text accents become blue text (variable already does most;
+   these are the hard-coded / compound spots) — */
+.voice-status,.recog-badge,.recog-result .who,.appt-flow .who,.track-link,.hidden-tag,.coin-total b,.pb-code,.pb-use,.health-live .pill,.vital .val,.xsell-card .xs-kicker,.bio-steps li .st,.sec-log .tag.ok,.gl-tag.done,.job-meta span.pay,.job-short,.lh-kind.doc,.lh-act,.lh-plan-box .who,.bt-pill.paired{
+  color:#2563eb;
+}
+.track-link:hover,.job-short:hover,.pb-use:hover,.lh-act:hover{background:#dbeafe}
+.bt-pill.paired{background:#dbeafe;border-color:#2563eb}
+/* — small lettering that sits on a blue fill or tinted box keeps a
+   white outline so it stays readable for bifocals — */
+.voice-status,.recog-badge,.hidden-tag,.health-live .pill,.xsell-card .xs-kicker,.gl-tag.done,.job-meta span.pay,.sec-log .tag.ok,.lh-kind.doc,.bt-pill.paired,.pb-code,.coin-total b,.vital .val{
+  -webkit-text-stroke:.35px rgba(255,255,255,.85);
+  text-shadow:0 0 10px rgba(96,165,250,.65),0 0 20px rgba(59,130,246,.3);
+}
+.test-tag,.lh-jump-text small,.code-line{
+  text-shadow:0 0 8px rgba(255,255,255,.25);
+}
+/* — white switch knobs get a blue edge so they read on the light tracks — */
+.switch input::after{border:1px solid #93c5fd}
+.big-toggle .track::after{border:1px solid #93c5fd}
+/* — body copy on the light ground: strongs stay dark navy, never pale — */
+.sec-sub strong,.lede strong{color:#0b1e4b}
+footer{color:#475569}
+
+/* ===== Hero guard — the top hero stays on its original dark ground =====
+   The light finish above recolours .lede strongs dark navy for the
+   light ground; inside the hero the ground is the original near-black,
+   so its strongs keep the original light ink. Hero only — everything
+   below keeps the blue-and-white finish exactly as it is. */
+.hero .lede strong{color:#f2efe9}
+
+/* ===== DARK finish — the whole page goes dark (Tim, Dec 18) =====
+   Tim rejected the light look: "It's all white you know I hate that…
+   make the thing all like darker." This pass undoes the white/light
+   backgrounds above, page-wide, hero included: deep navy #0b1e4b
+   ground, panels a shade lighter, blue #2563eb / #002e93 accents,
+   headings and borders, and light/white body text for strong
+   contrast. The approved header wordmark (.logo-word) is untouched
+   — blue #002e93 letters, white outside-edge outline, pulsing blue
+   glow. Colour only: no wording, prices, links, layout or sections
+   changed. */
+/* — hard-coded light bars, display boxes and chat bubbles go dark — */
+.theme-switch{background:#122a63;border-color:#2563eb}
+.theme-btn{color:#dbeafe}
+.theme-close{background:#122a63;border-color:#2563eb;color:#dbeafe}
+.theme-close:hover{border-color:#fff;color:#fff}
+.hud{background:#0a1a3a;color:#dbeafe}
+.hud-scene{background:linear-gradient(180deg,#1a367a 0%,#122a63 55%,#0b1e4b 100%);color:#bfdbfe}
+.hud-mid{background:rgba(11,30,75,.85);border-color:rgba(37,99,235,.6)}
+.hud-mid b{color:#fff}
+.hud-top,.hud-bottom{color:#93c5fd}
+.hero-img{background:#0a1a3a}
+.code-line{background:#002e93;color:#ffffff;border-color:#2563eb}
+html[data-theme="light"] .code-line{background:#002e93;color:#ffffff}
+.pb-full{background:#122a63}
+html[data-theme="light"] .pb-full{background:#122a63}
+.pb-full strong{color:#bfdbfe}
+.credit-score{background:#122a63}
+html[data-theme="light"] .credit-score{background:#122a63}
+.credit-score strong{color:#93c5fd}
+.appt-quote{background:#1e3a8a;color:#ffffff;border-color:#2563eb}
+html[data-theme="light"] .appt-quote{background:#1e3a8a;color:#ffffff;border-color:#2563eb}
+html[data-theme="light"] .msg.you{background:#0a1a3a;color:#dbeafe;border-color:#2b4a8a}
+.pc-icon{background:#002e93}
+.dark-tag{background:#002e93;color:#fff}
+/* — switch tracks: deep blue instead of pale blue-grey — */
+.switch input{background:#1e3a8a}
+.big-toggle .track{background:#1e3a8a}
+.switch input::after{border:1px solid #2563eb}
+.big-toggle .track::after{border:1px solid #2563eb}
+/* — hover washes that were pale blue become deep blue — */
+.track-link:hover,.job-short:hover,.pb-use:hover,.lh-act:hover{background:#1e3a8a}
+.bt-pill.paired{background:#1e3a8a;border-color:#2563eb;color:#bfdbfe}
+/* — body copy on the dark ground: strongs stay white, never navy — */
+.sec-sub strong,.lede strong{color:#ffffff}
+.hero .lede strong{color:#ffffff}
+footer{color:#bfdbfe}
+/* — blue text accents that sat on the light ground get the lighter
+   blue so they keep reading on navy; small lettering on colour keeps
+   its white outline (set in the blocks above) — */
+.voice-status,.recog-badge,.recog-result .who,.appt-flow .who,.track-link,.hidden-tag,.coin-total b,.pb-code,.pb-use,.health-live .pill,.vital .val,.xsell-card .xs-kicker,.bio-steps li .st,.sec-log .tag.ok,.gl-tag.done,.job-meta span.pay,.job-short,.lh-kind.doc,.lh-act,.lh-plan-box .who{
+  color:#93c5fd;
+}
 </style>
 </head>
 <body>
@@ -1006,19 +1346,20 @@ html[data-theme="light"] .credit-score{background:#16181a}
   <header class="hero prav-hero">
     <div class="hero-row">
     <div class="hero-copy">
-    <p class="lede">Meet <strong>Medusa</strong> — the voice assistant from <strong>Pravonix AI</strong>. She listens first, and after a while <strong>she learns how you talk and what you mean</strong>, so you don't have to spell everything out. She never talks over you, she <strong>checks with you before money, messages, or bookings move</strong>, and your data lives in <strong>your own space</strong> — not somebody else's cloud. Two rules sit under everything she does: <strong>never hurt a human, and help humans at all costs</strong>. Wear her in an earpiece or in glasses — one brain, two ways to wear it. Pravonix AI also sells her help as a service: <strong>Email Answering</strong> — your business inbox answered for $75 a month — plus front desk answering, blog content, product discovery, and lead generation, and <strong>Pravonix Clips</strong>, where the short videos live. Details and prices are below.</p>
+    <p class="lede">Meet <strong>Medusa</strong> — the voice assistant from <strong>Pravonix AI</strong>. She listens first, and after a while <strong>she learns how you talk and what you mean</strong>, so you don't have to spell everything out. She never talks over you, she <strong>checks with you before money, messages, or bookings move</strong>, and your data lives in <strong>your own space</strong> — not somebody else's cloud. Two rules sit under everything she does: <strong>never hurt a human, and help humans at all costs</strong>. Talk to her over Bluetooth — your earbuds, your car, your glasses, or right off your phone — one brain, on the gear you already own, just like Iron Man talks to his suit. Pravonix AI also sells her help as a service: <strong>Email Answering</strong> — free for a personal inbox, and your business inbox answered for $25.99 a month — plus front desk answering, blog content, product discovery, and lead generation, and <strong>Pravonix Clips</strong>, where the short videos live. Details and prices are below.</p>
     </div>
     </div>
   </header>
 
   <!-- FOUNDATION RULES -->
-  <section id="foundation" style="margin-top:28px">
+  <section id="foundation" style="margin-top:12px">
     <div class="sec-head"><h2 class="sec">The foundation — the rules Pravonix AI lives by</h2></div>
-    <p class="sec-sub">These three rules sit under everything Pravonix AI ever does. Nothing — no feature, no update, no request — overrides them.</p>
+    <p class="sec-sub">These four rules sit under everything Pravonix AI ever does. Nothing — no feature, no update, no request — overrides them.</p>
     <div class="foundation">
-      <div class="rule first"><div class="n">Rule 1</div><h3>Thou shalt never hurt a human</h3><p>Rule number one, above all else. If an action would hurt a human, Pravonix AI does not do it — no exceptions, no workarounds.</p></div>
-      <div class="rule first"><div class="n">Rule 2</div><h3>Help humans at all costs</h3><p>Its job is to help humans — that is the whole point of it existing. Helping comes first, within Rule 1, every single time.</p></div>
-      <div class="rule"><div class="n">Rule 3</div><h3>Respect your privacy</h3><p>Your conversations, your data, your life — private. Not shared, not sold, not used to train anything for strangers. Your privacy is guarded, above all.</p></div>
+      <div class="rule first"><div class="n">Rule 1</div><h3>Thou shalt never hurt a human</h3><p>If an action would hurt a human, Pravonix AI does not do it — no exceptions, no workarounds. This rule outranks every other rule, and it is baked into her logic.</p></div>
+      <div class="rule first"><div class="n">Rule 2</div><h3>Help humans at all costs</h3><p>Medusa's job is to help humans. That is the whole point of her existence. Helping comes first, always within Rule One, every single time.</p></div>
+      <div class="rule first"><div class="n">Rule 3</div><h3>Respect your privacy</h3><p>Your conversations, your data, your life — private. Not shared, not sold, not used to train anything for strangers. Your privacy is guarded, above all.</p></div>
+      <div class="rule first"><div class="n">Rule 4</div><h3>Respect others at all costs — and love thyself</h3><p>Respect others at all costs. And love thyself.</p></div>
     </div>
   </section>
 
@@ -1027,7 +1368,7 @@ html[data-theme="light"] .credit-score{background:#16181a}
     <div class="eyebrow">She listens — and she learns</div>
     <h2>She learns how you talk — and what you mean.</h2>
     <p>Pravonix is a <strong>she</strong>, and listening is her first skill. She doesn't just hear your words — <strong>she learns your way of saying things</strong>: your phrases, your shortcuts, what you mean when you say it your way. The first time, she asks. After a while, <strong>she just knows</strong> — the same words from you stop needing an explanation, because she's heard how <i>you</i> use them.</p>
-    <div class="tt-grid" style="margin-top:14px">
+    <div class="tt-grid" style="margin-top:10px">
       <div>
         <ul class="spec-list" style="margin-top:0">
           <li><span><b>Your words, your meanings:</b> when you say something your way, she learns what <i>you</i> mean by it — not the dictionary's version, yours</span></li>
@@ -1047,7 +1388,7 @@ html[data-theme="light"] .credit-score{background:#16181a}
 
   <!-- MARKETPLACE — FOR EVERYONE -->
   <section id="market">
-    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec">The marketplace — everybody gets this.</h2></div>
+    <div class="sec-head"><h2 class="sec market-big">The marketplace — everybody gets this.</h2></div>
     <p class="sec-sub">This is the part every person who downloads Medusa gets: everyday commerce, all through the app. Buy groceries, sell groceries, sell your stuff, buy somebody else's — like Facebook Marketplace and eBay, but in one place, run by voice. Banking sits right alongside it, so buying, selling, paying, and shipping all happen without leaving.</p>
     <div class="market-grid">
       <div class="market-card"><div class="ic">🥦</div><h4>Groceries</h4><p>Buy groceries — and sell them too, if that's your hustle. Build the list by voice, Medusa orders it, delivery tracked to your door.</p></div>
@@ -1055,17 +1396,17 @@ html[data-theme="light"] .credit-score{background:#16181a}
       <div class="market-card"><div class="ic">🏷️</div><h4>Sell</h4><p>List what you've got, right from the app — photos, price, done. Marketplace-style, eBay-style, one listing home for everything you sell.</p></div>
       <div class="market-card"><div class="ic">📦</div><h4>Ship</h4><p>Sold it? Ship it from the same screen. Bought it? Track it from the same screen. Labels, pickup, delivery — handled through the app.</p></div>
     </div>
-    <div class="market-grid" style="margin-top:12px">
-      <div class="market-card"><div class="ic">🏦</div><h4>Banking — in the same place</h4><p>Your bank — Chase, Huntington, or whatever you use — connected through Plaid, plus Zelle, other payment options, and cards — all in one place, encrypted. Pay for the groceries, get paid for the sale, same app, totals only ever spoken to you.</p></div>
-      <div class="market-card"><div class="ic">🏠</div><h4>Smart home — same voice</h4><p>While she's at it: “Medusa, turn on the TV.” “Warm the house up.” Thermostat, TV, lights, locks — you say it, she does it, she confirms it back to you.</p></div>
+    <div class="market-grid" style="margin-top:8px">
+      <div class="market-card"><div class="ic">🏦</div><h4>Banking — in the same place</h4><p>Your bank — Chase, Huntington, or whatever you use — connected through Plaid, plus Zelle, other payment options, and cards — all in one place, encrypted. Pay for the groceries, same app, totals only ever spoken to you.</p></div>
+      <div class="market-card"><div class="ic">🏠</div><h4>Smart home — same voice</h4><p>Medusa turns on the TV, warms up the house using the wireless thermostat — TVs, lights, and locks. Works with smart products only. You say it, she does it. She confirms it.</p></div>
       <div class="market-card"><div class="ic">🔎</div><h4>Look anything up</h4><p>Need to find something — a part, a price, a place? Ask and she searches from more than one angle, not just the first answer that pops up.</p></div>
-      <div class="market-card"><div class="ic">✅</div><h4>You approve the money</h4><p>Nothing charges, sells, or ships without your say-so. Medusa lines it up — the human pulls the trigger.</p></div>
+      <div class="market-card"><div class="ic">✅</div><h4>You approve the money</h4><p>Nothing charges, sells, or ships without your say-so. Medusa lines it up — you make the final call.</p></div>
     </div>
   </section>
 
   <!-- FUTURE APPS + YOUR DATA -->
   <section id="future">
-    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec">Future apps connect. Your data stays in your space.</h2></div>
+    <div class="sec-head"><h2 class="sec">Future apps connect. Your data stays in your space.</h2></div>
     <p class="sec-sub">Two promises about tomorrow. First: the app world will keep changing — new stores, new services, apps nobody's thought of yet — and Medusa is built to meet them, not be replaced by them. Second: everything Medusa knows about you lives in <i>your</i> space, not floating in somebody else's cloud.</p>
     <div class="tt-grid">
       <div class="card">
@@ -1074,7 +1415,7 @@ html[data-theme="light"] .credit-score{background:#16181a}
         <ul class="future-list">
           <li><span><b>A new app launches</b> — a new Walmart, a new anything — Medusa can reach out and integrate with it</span></li>
           <li><span><b>Your switch decides:</b> flip integration on and she connects; leave it off and that app stays out — same as every other switch on your first screen</span></li>
-          <li><span><b>No rebuild needed:</b> new apps plug into the same connection system as your phone, house, and truck — one way in, for everything, forever</span></li>
+          <li><span><b>No rebuild needed:</b> new apps plug into the same connection system as your phone, house, and automobiles — one way in, for everything, forever</span></li>
           <li><span><b>Your shopping apps too:</b> the stores and apps you already use get pulled into the program the same way, so groceries and marketplace buying run through Medusa</span></li>
         </ul>
       </div>
@@ -1092,60 +1433,38 @@ html[data-theme="light"] .credit-score{background:#16181a}
     </div>
   </section>
 
-
-  <!-- WEAR IT -->
-  <section id="wear">
-    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec">Two ways to wear it. One brain.</h2></div>
-    <p class="sec-sub">It doesn't have to be glasses. Start with the earpiece, add the glasses when you want the internet right in your view.</p>
-    <div class="seg" role="tablist" aria-label="Form factor">
-      <button id="tabEar" class="active" role="tab" aria-selected="true">👂 Earpiece</button>
-      <button id="tabGlass" role="tab" aria-selected="false">👓 Glasses</button>
-    </div>
-    <div class="wear-grid">
-      <div class="card" id="wearCard">
-        <h3 id="wearTitle">The Earpiece — start here</h3>
-        <p id="wearDesc">One bud, all day. Voice only, hands-free, perfect for driving and for working under a truck where a screen would just get in the way. This is the fastest path to a real Medusa — turn her on once and she's in your ear.</p>
-        <ul class="spec-list" id="wearSpecs">
-          <li><span><b>Best for:</b> driving, shop work, calls, quick questions</span></li>
-          <li><span><b>You say:</b> “Medusa, read that back” — she just answers</span></li>
-          <li><span><b>Battery goal:</b> all-day, case in your pocket</span></li>
-        </ul>
-      </div>
-      <div class="hud" aria-label="Simulated glasses heads-up display">
-        <div class="hud-scene">YOUR VIEW<br>— through the lens —</div>
-        <div class="hud-overlay">
-          <div class="hud-top"><span>◉ MEDUSA</span><span id="hudClock">--:--</span></div>
-          <div>
-            <div class="hud-reticle" aria-hidden="true"></div>
-            <div class="hud-mid" id="hudCard" style="margin-top:12px"><b id="hudTitle">Earpiece mode</b><br><span id="hudText">Glasses are parked. Everything's coming through your ear right now.</span></div>
-          </div>
-          <div class="hud-bottom"><span id="hudLeft">EARPIECE · VOICE FIRST</span><span id="hudRight">PRAVONIX AI</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- PRAVONIX AI SERVICES -->
   <section id="services">
     <!-- EMAIL ANSWERING SERVICE — PRICED (Build 027) -->
     <div class="mailprice-panel" id="emailAnswering">
-      <div class="eyebrow">For customers — a monthly service</div>
-      <h3>✉️ She answers your email — for $75 a month.</h3>
-      <p>This is the email-answering app, sold as a service: <strong>Medusa watches a customer's business inbox and answers the email for them.</strong> Routine questions get answered the same day, in the customer's own way of talking, learned the same way she learns yours. Anything with money, a promise, or a hard call in it is <strong>held for the customer's OK before it sends</strong> — she never free-styles on the things that matter. One flat monthly price. No per-email charges, no contract.</p>
+      <div class="eyebrow">Free for personal · Paid for business</div>
+      <h3>✉️ She answers your email — free for personal, $25.99 a month for business.</h3>
+      <p>Email answering for a regular personal inbox is <strong>free in Medusa</strong> — everyone else's email is free, so in Medusa it's free too. The paid service is for a business inbox: <strong>Medusa watches a customer's business inbox and answers the email for them.</strong> Routine questions get answered the same day, in the customer's own way of talking, learned the same way she learns yours. Anything with money, a promise, or a hard call in it is <strong>held for the customer's OK before it sends</strong> — she never free-styles on the things that matter. One flat monthly price for business. No per-email charges, no contract.</p>
       <div class="mp-card">
-        <div><span class="mp-price">$75</span><span class="mp-per">/ month · per business inbox</span></div>
+        <div class="mp-split">
+          <div class="mp-option mp-option-free">
+            <span class="mp-option-label">Personal inbox</span>
+            <div><span class="mp-price">Free</span><span class="mp-per">in Medusa</span></div>
+            <p>Your regular personal email — <b>no charge</b>. Medusa reads, sorts, and answers it the same way she handles everything else in Medusa.</p>
+          </div>
+          <div class="mp-option mp-option-business">
+            <span class="mp-option-label">Business inbox</span>
+            <div><span class="mp-price">$25.99</span><span class="mp-per">/ month · per business inbox</span></div>
+            <p>The paid Email Answering service — <b>for a business inbox only</b>, at one flat monthly price per inbox.</p>
+          </div>
+        </div>
         <ul class="spec-list">
-          <li><span><b>One inbox, fully covered:</b> every email that comes in gets read, sorted, and answered or queued for the customer's OK</span></li>
+          <li><span><b>One business inbox, fully covered:</b> every email that comes in gets read, sorted, and answered or queued for the customer's OK</span></li>
           <li><span><b>Spam never gets an answer:</b> junk is filtered out and never replied to — only real people get real replies</span></li>
           <li><span><b>A morning rundown:</b> what came in, what she answered, and what's waiting on the customer — in one short summary</span></li>
           <li><span><b>Month to month:</b> cancel any time. The price a customer starts at is the price they keep</span></li>
         </ul>
       </div>
       <div class="mp-buy-row">
-        <a class="mp-buy-btn" href="https://www.paypal.com/ncp/payment/RJL23H2HQUY2N" target="_blank" rel="noopener">Buy Email Answering — $75/month on PayPal →</a>
-        <span class="mp-buy-note"><b>Checkout is live on PayPal.</b> Tap Buy and PayPal handles the payment — month to month, cancel any time, and the price you start at is the price you keep.</span>
+        <a class="mp-buy-btn" href="https://www.paypal.com/ncp/payment/FHEML5L2X7YNU" target="_blank" rel="noopener">Buy Email Answering for Business — $25.99/month on PayPal →</a>
+        <span class="mp-buy-note"><b>Checkout is live on PayPal — for a business inbox.</b> Tap Buy and PayPal handles the payment — month to month, cancel any time, and the price you start at is the price you keep.</span>
       </div>
-      <div class="mp-math"><b>The math is simple:</b> this service runs on its own dedicated phone line — and <b>one customer at $75 a month covers that whole line</b>. Every customer after the first is money ahead. When the customer list outgrows one line, the next line gets added and pays for itself the same way: one customer covers it.</div>
+      <div class="mp-math"><b>The math is simple:</b> this service runs on its own dedicated phone line — and <b>one business customer at $25.99 a month covers that whole line</b>. Every customer after the first is money ahead. When the customer list outgrows one line, the next line gets added and pays for itself the same way: one customer covers it.</div>
       <p class="priv-note">Paying runs through the PayPal button above — the same way Pravonix AI takes payment for its other products, using the PayPal payment link made for this service at this price. The service opens when Pravonix launches: everything goes live on one day.</p>
     </div>
 
@@ -1165,7 +1484,15 @@ html[data-theme="light"] .credit-score{background:#16181a}
             <li><span><b>Growth — $39/mo:</b> 10 TikTok scripts · 2 YouTube scripts · 1 blog post</span></li>
             <li><span><b>Full Engine — $59.99/mo:</b> unlimited TikTok scripts for one business · 2 blog posts</span></li>
           </ul>
-          <div class="xsell-cta"><a href="mailto:pravonixai@outlook.com?subject=Pravonix%20AI%20Blog%20content%20packages%20—%20from%20%2419%2Fmo">Ask about Blog packages →</a></div>
+          <div class="xsell-buy">
+            <label for="blogTier">Pick a package</label>
+            <select id="blogTier" class="tier-select" data-buy="blogBuy">
+              <option value="https://www.paypal.com/ncp/payment/DB5R4PWDDMZPN">Blog Starter — $19/mo</option>
+              <option value="https://www.paypal.com/ncp/payment/Q3NBC7BMANKY4">Blog Growth — $39/mo</option>
+              <option value="https://www.paypal.com/ncp/payment/6K2HHAZ579TG4">Blog Full Engine — $59.99/mo</option>
+            </select>
+            <a class="xsell-buy-btn" id="blogBuy" href="https://www.paypal.com/ncp/payment/DB5R4PWDDMZPN" target="_blank" rel="noopener">Buy on PayPal →</a>
+          </div>
         </article>
         <article class="xsell-card">
           <span class="xs-kicker">Pravonix AI Product Discovery</span>
@@ -1177,7 +1504,15 @@ html[data-theme="light"] .credit-score{background:#16181a}
             <li><span><b>Pro — $59:</b> deeper picks and margin checks</span></li>
             <li><span><b>Scale — $100:</b> the full board for sellers pushing volume</span></li>
           </ul>
-          <div class="xsell-cta"><a href="mailto:pravonixai@outlook.com?subject=Pravonix%20AI%20Product%20Discovery%20—%20from%20%2429">Ask about Product Discovery →</a></div>
+          <div class="xsell-buy">
+            <label for="discoveryTier">Pick a package</label>
+            <select id="discoveryTier" class="tier-select" data-buy="discoveryBuy">
+              <option value="https://www.paypal.com/ncp/payment/H5DHCB4KME3NY">Product Discovery Starter — $29</option>
+              <option value="https://www.paypal.com/ncp/payment/WWE6B3QKAEVPU">Product Discovery Pro — $59</option>
+              <option value="https://www.paypal.com/ncp/payment/B437WHCRTKCLA">Product Discovery Scale — $100</option>
+            </select>
+            <a class="xsell-buy-btn" id="discoveryBuy" href="https://www.paypal.com/ncp/payment/H5DHCB4KME3NY" target="_blank" rel="noopener">Buy on PayPal →</a>
+          </div>
         </article>
         <article class="xsell-card">
           <span class="xs-kicker">Pravonix AI Lead Generation</span>
@@ -1190,19 +1525,30 @@ html[data-theme="light"] .credit-score{background:#16181a}
             <li><span><b>Ongoing Pipeline — $1,500–$2,000:</b> leads kept coming, month after month</span></li>
           </ul>
           <p>Exact price is set on the intro call by your business and how hard your leads are to get — $500 is the floor. <b>Money-back guarantee on this service:</b> if we can't get the product in for you the way you want it, you get your money back.</p>
-          <div class="xsell-cta"><a href="mailto:pravonixai@outlook.com?subject=Pravonix%20AI%20Lead%20Generation%20—%20programs%20from%20%24500">Ask about Lead Generation →</a></div>
+          <div class="xsell-buy">
+            <label for="leadTier">Pick a program</label>
+            <select id="leadTier" class="tier-select" data-buy="leadBuy">
+              <option value="https://www.paypal.com/ncp/payment/V95Y637FFMTXQ">Pilot List — $500</option>
+              <option value="https://www.paypal.com/ncp/payment/G3F36QATPHFBL">List + Outreach — $1,000</option>
+              <option value="mailto:pravonixai@outlook.com?subject=Pravonix%20AI%20Lead%20Generation%20%E2%80%94%20Ongoing%20Pipeline">Ongoing Pipeline — $1,500–$2,000 (price set on your intro call)</option>
+            </select>
+            <a class="xsell-buy-btn" id="leadBuy" href="https://www.paypal.com/ncp/payment/V95Y637FFMTXQ" target="_blank" rel="noopener">Buy on PayPal →</a>
+          </div>
         </article>
-        <article class="xsell-card">
+        <article class="xsell-card xsell-card--frontdesk">
           <span class="xs-kicker">Pravonix AI Front Desk</span>
           <h4>🛎️ Front Desk — your phones and website, answered</h4>
-          <div class="xsell-price">Custom<small>set on the intro call</small></div>
-          <p>A front desk that never misses: it <b>answers your website questions and your phone</b>, captures every lead step by step — name, phone, what they need, and an appointment time — and books it. Its answers are <b>adjusted for your business</b>, so customers hear how your shop actually runs, not a script.</p>
+          <div class="xsell-price">$149<small>/ month</small></div>
+          <p>A front desk that never misses: it <b>answers your business's phones and website</b>, captures every lead step by step — name, phone, what they need, and an appointment time — and <b>books appointments, and cancels or moves them</b> when a customer needs a change. Its answers are <b>adjusted for your business</b>, so customers hear how your shop actually runs, not a script.</p>
           <ul class="xsell-tiers">
             <li><span><b>Website answers:</b> questions answered on your site, leads captured while they browse</span></li>
             <li><span><b>Phone answering:</b> on your own dedicated line, so no call lands in voicemail</span></li>
             <li><span><b>Appointments booked:</b> times offered and set, with the details sent straight to you</span></li>
+            <li><span><b>Appointments changed:</b> appointments cancelled or moved when a customer asks, with the new details sent straight to you</span></li>
           </ul>
-          <div class="xsell-cta"><a href="mailto:pravonixai@outlook.com?subject=Pravonix%20AI%20Front%20Desk">Ask about Front Desk →</a></div>
+          <div class="xsell-buy">
+            <a class="xsell-buy-btn" href="https://www.paypal.com/ncp/payment/5DQPGVGB6B6A8" target="_blank" rel="noopener">Get Front Desk — $149/month</a>
+          </div>
         </article>
         <article class="xsell-card">
           <span class="xs-kicker">Pravonix Clips</span>
@@ -1223,7 +1569,7 @@ html[data-theme="light"] .credit-score{background:#16181a}
 
   <!-- MENTAL HEALTH SUPPORT — CRISIS & THERAPIST -->
   <section id="mentalhealth">
-    <div class="sec-head"><span class="sec-num">11</span><h2 class="sec">Mental health support — real help, right away.</h2></div>
+    <div class="sec-head"><h2 class="sec">Mental health support — real help, right away.</h2></div>
     <p class="sec-sub">For everyone who uses Medusa — every user: sometimes a person doesn't need an app feature — they need a human, and they need one <strong style="color:var(--ink)">now</strong>. So mental health support is for everyone, built into Medusa for every user. Any person using the app — if you're having a mental health crisis, or you just know you're not okay, you say so — out loud, or with one tap — and she moves fast: <strong style="color:var(--ink)">she connects you to a real therapist immediately</strong>, and she stays with you while that connection happens. She can listen, and she does — calm, warm, steady, never rushing you, never talking over you. But the line is plain and it never moves: <strong style="color:var(--ink)">Medusa is not a therapist, and she never pretends to be one.</strong> Listening is support. Therapy is a real, trained person — and getting you to that person fast is the job.</p>
 
     <div class="mh-panel" id="supportPanel">
@@ -1268,7 +1614,7 @@ html[data-theme="light"] .credit-score{background:#16181a}
 
   <!-- TEACHER — SHE TEACHES YOU ANYTHING, STEP BY STEP -->
   <section id="teacher">
-    <div class="sec-head"><span class="sec-num">12</span><h2 class="sec">Teacher — she teaches you anything. Step by step.</h2></div>
+    <div class="sec-head"><h2 class="sec">Teacher — she teaches you anything. Step by step.</h2></div>
     <p class="sec-sub">Whatever you want to learn, she teaches it — not by dumping a textbook on you, but the way a good teacher actually works: <strong style="color:var(--ink)">one step at a time, in order, with practice, and a check that you got it before she moves on</strong>. Complex calculus. Becoming a mechanical engineer. Violin, cello — any instrument. Basketball. Reading better. Every single thing a person can learn right now, she teaches — and better, because the lessons bend around you: your pace, your way of hearing things, picked up from how you talk. And she runs the classroom herself: <strong style="color:var(--ink)">she runs her own classroom</strong> — she plans the path, paces the steps, and adjusts when a step isn't landing, all inside the same foundation rules.</p>
     <div class="tt-grid">
       <div class="card">
@@ -1287,7 +1633,7 @@ html[data-theme="light"] .credit-score{background:#16181a}
 
   <!-- RULES -->
   <section>
-    <div class="sec-head"><span class="sec-num">13</span><h2 class="sec">How she's built to behave</h2></div>
+    <div class="sec-head"><h2 class="sec">How she's built to behave</h2></div>
     <p class="sec-sub">Baked in from day one, not added later — the principles every Pravonix AI product is built on.</p>
     <div class="rules">
       <div class="rule first"><div class="n">01</div><h3>Never hurt humans. Ever.</h3><p>Rule number one — above every other instruction, including getting smarter or getting richer. If a request would hurt someone, she doesn't do it.</p></div>
@@ -1301,7 +1647,6 @@ html[data-theme="light"] .credit-score{background:#16181a}
       <div class="rule wide"><div class="n">12</div><h3>Every future app can connect — by your choice</h3><p>Any app that gets created from now on can integrate with Medusa — a new store, a new service, anything — through the same one connection system. But only when you flip the switch. New doesn't mean automatic; it means possible, on your word.</p></div>
       <div class="rule wide"><div class="n">14</div><h3>She learns how you talk</h3><p>Pravonix is a she, and she listens — really listens. She learns how you talk and what you mean by it, a little more with every conversation, until your way of saying things needs no explaining. What she learns stays in your private space, and learning never changes your action setting — on Balanced she still checks first on money, messages, or bookings.</p></div>
       <div class="rule wide"><div class="n">19</div><h3>Action settings — she checks first on the big stuff</h3><p>How much she does on her own stays simple — no hundred-setting maze. Ask first: everything checks with you. Balanced (the default): small everyday stuff she handles herself; money, messages, bookings, and anything big or hard to undo check with you first. It never overrides Rule 01 — never hurt a human, ever — and in every mode you can pause her at any time.</p></div>
-      <div class="rule wide"><div class="n">27</div><h3>Cycle &amp; hormone awareness — opt-in, hers alone, awareness never diagnosis</h3><p>For a woman who turns it on for herself, Medusa tracks her cycle and estimates her fertile window and ovulation from her cycle history — ovulation at roughly 14 days before the next period — and learns how her mood, energy, sleep and symptoms tend to move as her hormones rise and fall, offering gentle, practical help for each phase. She does not measure hormone levels, and her estimates are never presented as fact: cycle tracking is not birth control and not a diagnosis, and anything worrying goes to a real clinician. Her cycle data is the most private kind there is: it answers only to her own voice — no partner, family member, or other voice can ask about it — and she can pause it, turn it off, or delete its history at any time.</p></div>
       <div class="rule wide"><div class="n">28</div><h3>All messages — one inbox, replies confirmed</h3><p>Every conversation you have — texts, Messenger, WhatsApp, Instagram DMs, TikTok messages, and any messaging app you connect — gathers into one inbox inside Medusa: one list, one unread count, one search across all of it, read aloud in your ear and answered by voice. A reply goes back out through the app the conversation came from, so the other person sees a normal message — and because sending is a message move, she reads the reply back and confirms with you before it sends. Your inbox answers to your voice alone: talk-only access never opens another person's messages.</p></div>
       <div class="rule wide"><div class="n">30</div><h3>Mental health support — a real therapist, fast; she listens, she never pretends</h3><p>For everyone who uses Medusa — every user: when any person is struggling or in a mental health crisis, Medusa's job is speed and honesty. One tap — or one sentence — connects them to a real, licensed therapist immediately, and in a crisis to 988 (call or text, free and confidential, 24/7) or the Crisis Text Line. She stays with them and listens — calm, warm, steady, never talking over them — but she is not a therapist, she never diagnoses, and she never lets talking to her quietly replace a real person when a real person is what's needed. What a person says there is private to their own voice, in their own space, like everything else that matters.</p></div>
     </div>
@@ -1313,6 +1658,75 @@ html[data-theme="light"] .credit-score{background:#16181a}
     <blockquote>“I'm Tim Lewis, founder of Pravonix. I built this so people keep control of their voice and their lives — something that helps without taking over — so families, parents, and everyone get their lives back and actually enjoy life.”</blockquote>
     <div class="f-sign">— TIM LEWIS · FOUNDER OF PRAVONIX</div>
   </div>
+
+  <!-- BLUETOOTH — TALK TO MEDUSA LIKE IRON MAN -->
+  <section id="bluetooth">
+    <div class="sec-head"><h2 class="sec">Bluetooth — talk to Medusa like Iron Man.</h2></div>
+    <p class="sec-sub">The earpiece is gone. In its place: <strong style="color:var(--ink)">Bluetooth</strong> — Medusa hooks straight into the gear you already own, so you just talk and she answers, hands-free, like you're talking to the suit. Earbuds, car speakers, smart glasses, a headset — if it's Bluetooth, it's her voice line.</p>
+    <div class="wear-grid">
+      <div class="card bt-panel" id="btPanel">
+        <div class="bt-head">
+          <div>
+            <h3 style="margin:0 0 6px">Bluetooth Settings</h3>
+            <p style="margin:0">Turn Bluetooth on, scan, tap a device to pair — and Medusa's voice moves to that device. Your mic and her voice travel together, so the whole conversation stays hands-free.</p>
+          </div>
+          <span class="bt-pill" id="btPill">● BLUETOOTH OFF</span>
+        </div>
+
+        <div class="bt-row">
+          <div class="bt-switch-label">
+            <strong>Bluetooth</strong>
+            <small>The master switch. On means Medusa can find and pair with your devices.</small>
+          </div>
+          <label class="switch bt-switch"><input type="checkbox" id="btMaster" aria-label="Turn Bluetooth on or off"><span></span></label>
+        </div>
+
+        <div class="bt-row">
+          <div class="bt-switch-label">
+            <strong>Hands-free voice — talk to Medusa</strong>
+            <small>Her voice in your ear and your voice back to her, no screen, no tapping. Say “Medusa…” and talk.</small>
+          </div>
+          <label class="switch bt-switch"><input type="checkbox" id="btVoice" checked aria-label="Hands-free voice over Bluetooth"><span></span></label>
+        </div>
+
+        <div class="bt-row">
+          <div class="bt-switch-label">
+            <strong>Auto-connect my last device</strong>
+            <small>Get in the car or put your buds in and she reconnects on her own — no digging through settings.</small>
+          </div>
+          <label class="switch bt-switch"><input type="checkbox" id="btAuto" checked aria-label="Auto-connect last Bluetooth device"><span></span></label>
+        </div>
+
+        <div class="bt-actions">
+          <button class="bt-scan-btn" type="button" id="btScan">🔵 Scan for devices</button>
+          <button class="bt-ghost-btn" type="button" id="btTalk">🎙️ Try it: “Medusa, I'm here”</button>
+        </div>
+
+        <div class="bt-empty" id="btEmpty">No devices paired yet. Turn Bluetooth on and tap <b style="color:var(--ink)">Scan for devices</b> — earbuds, your car, glasses and headsets near you will show up here.</div>
+        <ul class="bt-device-list" id="btDeviceList" aria-live="polite"></ul>
+
+        <div class="bt-state" id="btState" role="status" aria-live="polite"><b>Bluetooth is off.</b> Flip the switch above and Medusa can pair with your earbuds, car, glasses or headset — then you talk to her out loud and she talks right back, Iron Man style.</div>
+
+        <ul class="spec-list">
+          <li><span><b>Works with what you own:</b> earbuds, car audio, smart glasses, headsets, speakers — no Pravonix earpiece to buy</span></li>
+          <li><span><b>Voice both ways:</b> your mic in, her voice out — Listen Mode still holds, she never talks over you</span></li>
+          <li><span><b>Your switch decides:</b> Bluetooth off means no pairing, no voice line — same rule as every other connection on this page</span></li>
+        </ul>
+      </div>
+
+      <div class="hud" id="btHud" aria-label="Bluetooth voice link status display">
+        <div class="hud-scene">BLUETOOTH VOICE LINK<br>— just talk —</div>
+        <div class="hud-overlay">
+          <div class="hud-top"><span>◉ MEDUSA</span><span id="hudClock">--:--</span></div>
+          <div>
+            <div class="hud-reticle" id="btReticle" aria-hidden="true"></div>
+            <div class="hud-mid" id="hudCard" style="margin-top:12px"><b id="hudTitle">Bluetooth off</b><br><span id="hudText">Flip Bluetooth on and pair a device — then just talk, and she answers.</span></div>
+          </div>
+          <div class="hud-bottom"><span id="hudLeft">BLUETOOTH · VOICE LINK</span><span id="hudRight">PRAVONIX AI</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer>
     <span>PRAVONIX AI</span>
@@ -1326,29 +1740,123 @@ html[data-theme="light"] .credit-score{background:#16181a}
   function clock(){var el=document.getElementById('hudClock'); if(!el)return; var d=new Date(); var h=d.getHours(),m=('0'+d.getMinutes()).slice(-2); var ap=h>=12?'PM':'AM'; h=h%12||12; el.textContent=h+':'+m+' '+ap;}
   clock(); setInterval(clock,20000);
 
-  // Wear toggle + HUD
-  var ear={t:'The Earpiece — start here',d:'One bud, all day. Voice only, hands-free, perfect for driving and for working under a truck where a screen would just get in the way. This is the fastest path to a real Medusa — turn her on once and she\'s in your ear.',s:[['Best for:',' driving, shop work, calls, quick questions'],['You say:',' \u201cMedusa, read that back\u201d — she just answers'],['Battery goal:',' all-day, case in your pocket']],ht:'Earpiece mode',hx:'Glasses are parked. Everything\'s coming through your ear right now.',hl:'EARPIECE · VOICE FIRST'};
-  var glass={t:'The Glasses — the internet, in your eyeball',d:'Same brain, now with a screen. Directions float ahead of you, a caller\'s name sits in the corner, and a torque spec hangs next to the bolt you\'re actually looking at. The earpiece still handles the talking — the lens just shows.',s:[['Best for:',' directions, specs, messages, hands-busy work'],['You see:',' only what matters, at the edge of your view'],['Rule:',' nothing covers the road — ever']],ht:'Glasses HUD — live',hx:'Your route ahead · Home in 12 min · Hands-free, always',hl:'GLASSES · HUD LIVE'};
-  function switchWear(which){
-    var data=which==='glass'?glass:ear;
-    var tabEar=document.getElementById('tabEar'), tabGlass=document.getElementById('tabGlass');
-    if(!tabEar||!tabGlass)return;
-    tabEar.classList.toggle('active',which==='ear');
-    tabGlass.classList.toggle('active',which==='glass');
-    tabEar.setAttribute('aria-selected',which==='ear');
-    tabGlass.setAttribute('aria-selected',which==='glass');
-    document.getElementById('wearTitle').textContent=data.t;
-    document.getElementById('wearDesc').textContent=data.d;
-    var ul=document.getElementById('wearSpecs'); ul.innerHTML='';
-    data.s.forEach(function(pair){var li=document.createElement('li');var sp=document.createElement('span');var b=document.createElement('b');b.textContent=pair[0];sp.appendChild(b);sp.appendChild(document.createTextNode(pair[1]));li.appendChild(sp);ul.appendChild(li);});
-    document.getElementById('hudTitle').textContent=data.ht;
-    document.getElementById('hudText').textContent=data.hx;
-    document.getElementById('hudLeft').textContent=data.hl;
-    if(which==='glass'){document.getElementById('wear').scrollIntoView({behavior:'smooth',block:'nearest'});}
+  // Bluetooth settings — replaces the earpiece. Scan uses the browser's
+  // real Web Bluetooth picker when it's available; where it isn't
+  // (iPhone / in-app browsers), the scan shows the kinds of devices
+  // Medusa pairs with so the flow can be tried right here.
+  var btPanel=document.getElementById('btPanel'), btPill=document.getElementById('btPill'),
+      btMaster=document.getElementById('btMaster'), btVoice=document.getElementById('btVoice'),
+      btAuto=document.getElementById('btAuto'), btScan=document.getElementById('btScan'),
+      btTalk=document.getElementById('btTalk'), btState=document.getElementById('btState'),
+      btList=document.getElementById('btDeviceList'), btEmpty=document.getElementById('btEmpty'),
+      btHud=document.getElementById('btHud'), btReticle=document.getElementById('btReticle'),
+      hudTitle=document.getElementById('hudTitle'), hudText=document.getElementById('hudText'),
+      btConnected=null;
+  var btDemoDevices=[
+    {name:'Earbuds',detail:'Your Bluetooth earbuds — her voice in your ear, your mic back to her'},
+    {name:'Car audio',detail:'Your vehicle speakers and mic — talk to her while you drive, hands on the wheel'},
+    {name:'Smart glasses',detail:'Bluetooth glasses — her voice at your ear, nothing in your hands'},
+    {name:'Headset / speaker',detail:'A headset or Bluetooth speaker at home or in the shop'}
+  ];
+  function btEsc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function btSay(html){ if(btState) btState.innerHTML=html; }
+  function btHud(title,text,live){
+    if(hudTitle) hudTitle.textContent=title;
+    if(hudText) hudText.textContent=text;
+    if(btHud) btHud.classList.toggle('bt-live',!!live);
+    if(btReticle) btReticle.classList.toggle('bt-pulse',!!live);
   }
-  var te=document.getElementById('tabEar'), tg=document.getElementById('tabGlass');
-  if(te)te.addEventListener('click',function(){switchWear('ear')});
-  if(tg)tg.addEventListener('click',function(){switchWear('glass')});
+  function btSetPill(mode,text){
+    if(!btPill)return;
+    btPill.className='bt-pill'+(mode?' '+mode:'');
+    btPill.textContent=text;
+  }
+  function btRenderConnected(){
+    if(!btPanel||!btConnected)return;
+    btPanel.classList.remove('is-searching'); btPanel.classList.add('is-paired');
+    btSetPill('paired','● CONNECTED · '+btConnected.toUpperCase());
+    btSay('<b>Connected to '+btEsc(btConnected)+'.</b> '+(btVoice&&btVoice.checked?'Hands-free voice is on — just say “Medusa…” and talk. She answers on '+btEsc(btConnected)+', waits for your real pause, and never talks over you. That\'s the Iron Man setup: no screen, no tapping, just talk.':'Hands-free voice is off — turn it on above and you can talk to her out loud through '+btEsc(btConnected)+'.'));
+    btHud('Voice link live — '+btConnected,'Just talk. She\'s listening on '+btConnected+' and answers right there.',true);
+  }
+  function btConnect(name,btn){
+    btConnected=name;
+    if(btList) btList.querySelectorAll('.bt-device-btn').forEach(function(b){
+      var on=b===btn; b.textContent=on?'Connected':'Connect'; b.classList.toggle('connected',on);
+    });
+    btRenderConnected();
+  }
+  function btShowDevices(names){
+    if(!btList)return;
+    btList.innerHTML='';
+    if(btEmpty) btEmpty.style.display='none';
+    names.forEach(function(d){
+      var li=document.createElement('li'); li.className='bt-device';
+      var info=document.createElement('div'); info.className='bt-device-info';
+      var b=document.createElement('b'); b.textContent=d.name;
+      var s=document.createElement('small'); s.textContent=d.detail;
+      info.appendChild(b); info.appendChild(s);
+      var btn=document.createElement('button'); btn.type='button'; btn.className='bt-device-btn'; btn.textContent='Connect';
+      btn.addEventListener('click',function(){ btConnect(d.name,btn); });
+      li.appendChild(info); li.appendChild(btn); btList.appendChild(li);
+    });
+  }
+  function btOff(){
+    btConnected=null;
+    if(btPanel){btPanel.classList.remove('is-searching');btPanel.classList.remove('is-paired');}
+    btSetPill('','● BLUETOOTH OFF');
+    if(btScan) btScan.disabled=true;
+    btSay('<b>Bluetooth is off.</b> Flip the switch above and Medusa can pair with your earbuds, car, glasses or headset — then you talk to her out loud and she talks right back, Iron Man style.');
+    btHud('Bluetooth off','Flip Bluetooth on and pair a device — then just talk, and she answers.',false);
+  }
+  function btOn(){
+    if(btScan) btScan.disabled=false;
+    if(btPanel) btPanel.classList.remove('is-paired');
+    btSetPill('','● BLUETOOTH ON');
+    btSay('<b>Bluetooth is on.</b> Tap <b>Scan for devices</b> to find your earbuds, car, glasses or headset, then tap Connect — her voice moves there and the two of you just talk.');
+    btHud('Bluetooth on','Tap Scan for devices and pair one — then just talk.',false);
+  }
+  if(btMaster){
+    btScan.disabled=true;
+    btMaster.addEventListener('change',function(){ btMaster.checked?btOn():btOff(); });
+    if(btVoice) btVoice.addEventListener('change',function(){ if(btConnected) btRenderConnected(); });
+    btScan.addEventListener('click',function(){
+      if(!btMaster.checked){ btSay('<b>Bluetooth is off.</b> Flip the Bluetooth switch on first, then scan.'); return; }
+      btPanel.classList.add('is-searching'); btPanel.classList.remove('is-paired');
+      btSetPill('searching','● SEARCHING…');
+      btScan.disabled=true; btScan.textContent='Scanning…';
+      btSay('<b>Scanning…</b> Looking for Bluetooth devices near you.');
+      btHud('Scanning…','Looking for your earbuds, car, glasses or headset nearby.',false);
+      function finish(devices,real){
+        btPanel.classList.remove('is-searching');
+        btSetPill('','● BLUETOOTH ON');
+        btScan.disabled=false; btScan.textContent='🔵 Scan for devices';
+        btShowDevices(devices);
+        btSay('<b>Found '+devices.length+' device'+(devices.length===1?'':'s')+'.</b> Tap Connect on one and Medusa\'s voice moves to it'+(real?' — picked with your browser\'s real Bluetooth picker.':'.')+' Then just talk — she answers there.');
+        btHud('Devices found','Tap Connect on one — then just talk, and she answers.',false);
+      }
+      if(navigator.bluetooth && navigator.bluetooth.requestDevice){
+        navigator.bluetooth.requestDevice({acceptAllDevices:true}).then(function(device){
+          var name=(device&&device.name)||'Bluetooth device';
+          finish([{name:name,detail:'Picked with your browser\'s Bluetooth picker — tap Connect and Medusa talks through it'}],true);
+        }).catch(function(){
+          setTimeout(function(){ finish(btDemoDevices,false); },500);
+        });
+      } else {
+        setTimeout(function(){ finish(btDemoDevices,false); },900);
+      }
+    });
+    btTalk.addEventListener('click',function(){
+      if(btConnected){
+        btSay('<b>You:</b> “Medusa, I\'m here.”<br><b>Medusa, on '+btEsc(btConnected)+':</b> “I\'m here. What do you need?” — that\'s the whole interface. No screen, no tapping: you talk, she listens for your real pause, she answers.');
+        btHud('“Medusa, I\'m here”','“I\'m here. What do you need?” — she answers on '+btConnected+'.',true);
+      } else if(btMaster.checked){
+        btSay('<b>Almost.</b> Scan and connect a device first — then this is how it goes: you say “Medusa, I\'m here,” and she answers right in your ear, your car, or your glasses.');
+        btHud('Pair a device first','Scan and connect one — then you just talk and she answers.',false);
+      } else {
+        btSay('<b>Bluetooth is off.</b> Flip it on, scan, and connect a device — then you can talk to Medusa out loud and she talks right back, Iron Man style.');
+      }
+    });
+  }
 
   // Mental health support — therapist connect + supportive listening
   var box=document.getElementById('supportStatus');
@@ -1369,6 +1877,32 @@ html[data-theme="light"] .credit-score{background:#16181a}
       var p=document.getElementById('mentalhealth'); if(p)p.scrollIntoView({behavior:'smooth',block:'nearest'});
     });
   });
+})();
+</script>
+<script>
+/* Dropdown price pickers — the buy button follows the tier picked in the dropdown */
+(function(){
+  var selects=document.querySelectorAll('.tier-select');
+  for(var i=0;i<selects.length;i++){
+    (function(sel){
+      var btn=document.getElementById(sel.getAttribute('data-buy'));
+      if(!btn) return;
+      function sync(){
+        var v=sel.value;
+        btn.setAttribute('href',v);
+        if(v.indexOf('mailto:')===0){
+          btn.removeAttribute('target');
+          btn.textContent='Email us to get started →';
+        }else{
+          btn.setAttribute('target','_blank');
+          btn.setAttribute('rel','noopener');
+          btn.textContent='Buy on PayPal →';
+        }
+      }
+      sel.addEventListener('change',sync);
+      sync();
+    })(selects[i]);
+  }
 })();
 </script>
 </body>
