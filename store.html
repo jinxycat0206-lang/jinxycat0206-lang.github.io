@@ -18,28 +18,29 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--navy);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
-  header{background:var(--navy2);border-bottom:3px solid var(--blue);padding:28px 20px;text-align:center}
-  header h1{font-size:2.4rem;letter-spacing:1px}
+  header{background:var(--navy2);border-bottom:3px solid var(--blue);padding:18px 14px;text-align:center}
+  header h1{font-size:1.8rem;letter-spacing:1px}
   header h1 .ai{color:var(--blue-bright);text-shadow:0 0 18px rgba(96,165,250,.95),0 0 42px rgba(59,130,246,.65)}
-  header p{color:var(--muted);font-size:1.15rem;margin-top:8px}
+  header p{color:var(--muted);font-size:1rem;margin-top:6px}
   nav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:16px;background:var(--navy2)}
   nav a{color:var(--text);text-decoration:none;font-size:1.1rem;font-weight:bold;padding:10px 18px;border:2px solid var(--border);border-radius:10px;background:var(--card)}
   nav a:hover{border-color:var(--blue-bright)}
-  main{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
-  .intro{text-align:center;font-size:1.2rem;color:var(--muted);max-width:760px;margin:0 auto 34px}
-  h2.section{font-size:1.9rem;margin:38px 0 6px;border-bottom:2px solid var(--blue);padding-bottom:8px}
-  p.section-note{color:var(--muted);font-size:1.05rem;margin-bottom:18px}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .card{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column}
-  .card h3{font-size:1.1rem;margin-bottom:6px}
-  .card .tag{display:inline-block;background:var(--blue);color:#fff;font-size:.8rem;font-weight:bold;padding:3px 10px;border-radius:20px;margin-bottom:8px;align-self:flex-start}
-  .card p{color:var(--muted);font-size:.92rem;flex:1}
-  .card a.tiktok{display:block;text-align:center;margin-top:8px;background:transparent;color:var(--text);border:2px solid var(--blue-bright);padding:9px;border-radius:9px;text-decoration:none;font-weight:bold;font-size:.95rem}
-  .card a.shop{display:block;text-align:center;margin-top:12px;background:var(--blue-bright);color:#fff;text-decoration:none;font-size:1rem;font-weight:bold;padding:10px;border-radius:10px}
+  main{max-width:1200px;margin:0 auto;padding:20px 14px 48px}
+  .intro{text-align:center;font-size:1.05rem;color:var(--muted);max-width:760px;margin:0 auto 24px}
+  h2.section{font-size:1.45rem;margin:28px 0 6px;border-bottom:2px solid var(--blue);padding-bottom:6px}
+  p.section-note{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .card{background:var(--card);border:2px solid var(--border);border-radius:10px;padding:10px;display:flex;flex-direction:column}
+  .card h3{font-size:.95rem;margin-bottom:4px}
+  .card .tag{display:inline-block;background:var(--blue);color:#fff;font-size:.7rem;font-weight:bold;padding:2px 8px;border-radius:20px;margin-bottom:6px;align-self:flex-start}
+  .card p{color:var(--muted);font-size:.82rem;flex:1}
+  .card a.tiktok{display:block;text-align:center;margin-top:6px;background:transparent;color:var(--text);border:2px solid var(--blue-bright);padding:7px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:.85rem}
+  .card a.shop{display:block;text-align:center;margin-top:8px;background:var(--blue-bright);color:#fff;text-decoration:none;font-size:.9rem;font-weight:bold;padding:8px;border-radius:8px}
   .card a.shop:hover{background:var(--blue)}
+  .card span.shop{display:block;text-align:center;margin-top:8px;background:#33475f;color:#fff;font-size:.9rem;font-weight:bold;padding:8px;border-radius:8px}
   .card a.shop.pending{background:#33475f;pointer-events:none}
-  .catbar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;background:var(--blue);padding:16px 12px}
-  .catbar a{color:#fff;text-decoration:none;font-size:1.25rem;font-weight:bold;padding:12px 26px;border:2px solid #fff;border-radius:10px;background:var(--navy2)}
+  .catbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;background:var(--blue);padding:12px 10px}
+  .catbar a{color:#fff;text-decoration:none;font-size:1.05rem;font-weight:bold;padding:9px 18px;border:2px solid #fff;border-radius:10px;background:var(--navy2)}
   .catbar a:hover{background:var(--blue-bright)}
   footer{text-align:center;color:var(--muted);padding:26px 16px;border-top:2px solid var(--blue);font-size:1rem}
   footer a{color:var(--blue-bright)}
@@ -75,6 +76,12 @@
       <span class="tag">Walmart</span>
       <h3>Walmart Hot Pick — Top Spot 2</h3>
       <p>Reserved for a top-selling Walmart item. The next big mover lands here.</p>
+      <span class="shop">Coming soon</span>
+    </div>
+    <div class="card">
+      <span class="tag">Walmart</span>
+      <h3>Walmart Hot Pick — Top Spot 3</h3>
+      <p>Reserved for a top-selling Walmart item. The third hot spot, ready to fill.</p>
       <span class="shop">Coming soon</span>
     </div>
   </div>
