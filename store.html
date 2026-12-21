@@ -272,6 +272,13 @@
 </main>
 <footer>
   Pravonix AI LLC — <a href="index.html">pravonixai.com</a>
+  <div style="margin-top:8px;font-size:.95rem;">Page visits: <span id="visit-count">&hellip;</span></div>
 </footer>
+<script>
+fetch('https://abacus.jasoncameron.dev/hit/pravonixai/store-visits')
+  .then(function(r){return r.json();})
+  .then(function(d){document.getElementById('visit-count').textContent=d.value;})
+  .catch(function(){document.getElementById('visit-count').textContent='-';});
+</script>
 </body>
 </html>
