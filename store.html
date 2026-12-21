@@ -29,14 +29,17 @@
   .intro{text-align:center;font-size:1.2rem;color:var(--muted);max-width:760px;margin:0 auto 34px}
   h2.section{font-size:1.9rem;margin:38px 0 6px;border-bottom:2px solid var(--blue);padding-bottom:8px}
   p.section-note{color:var(--muted);font-size:1.05rem;margin-bottom:18px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-  .card{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column}
-  .card h3{font-size:1.45rem;margin-bottom:8px}
-  .card .tag{display:inline-block;background:var(--blue);color:#fff;font-size:.95rem;font-weight:bold;padding:4px 12px;border-radius:20px;margin-bottom:12px;align-self:flex-start}
-  .card p{color:var(--muted);font-size:1.08rem;flex:1}
-  .card a.shop{display:block;text-align:center;margin-top:18px;background:var(--blue-bright);color:#fff;text-decoration:none;font-size:1.2rem;font-weight:bold;padding:14px;border-radius:10px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .card{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column}
+  .card h3{font-size:1.1rem;margin-bottom:6px}
+  .card .tag{display:inline-block;background:var(--blue);color:#fff;font-size:.8rem;font-weight:bold;padding:3px 10px;border-radius:20px;margin-bottom:8px;align-self:flex-start}
+  .card p{color:var(--muted);font-size:.92rem;flex:1}
+  .card a.shop{display:block;text-align:center;margin-top:12px;background:var(--blue-bright);color:#fff;text-decoration:none;font-size:1rem;font-weight:bold;padding:10px;border-radius:10px}
   .card a.shop:hover{background:var(--blue)}
   .card a.shop.pending{background:#33475f;pointer-events:none}
+  .catbar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;background:var(--blue);padding:16px 12px}
+  .catbar a{color:#fff;text-decoration:none;font-size:1.25rem;font-weight:bold;padding:12px 26px;border:2px solid #fff;border-radius:10px;background:var(--navy2)}
+  .catbar a:hover{background:var(--blue-bright)}
   footer{text-align:center;color:var(--muted);padding:26px 16px;border-top:2px solid var(--blue);font-size:1rem}
   footer a{color:var(--blue-bright)}
 </style>
@@ -50,10 +53,14 @@
   <a href="index.html">Home</a>
   <a href="store.html">Store</a>
 </nav>
+<div class="catbar">
+  <a href="#beauty">Beauty &amp; Personal Care</a>
+  <a href="#travel">Travel</a>
+</div>
 <main>
   <p class="intro">Our picks, all in one place. Every product below links straight to the brand through our page — you shop, we may earn a commission at no extra cost to you.</p>
 
-  <h2 class="section">Beauty &amp; Personal Care</h2>
+  <h2 class="section" id="beauty">Beauty &amp; Personal Care</h2>
   <p class="section-note">The sharp end of the shop — skincare, hair and self-care.</p>
   <div class="grid">
     <div class="card">
@@ -76,7 +83,7 @@
     </div>
   </div>
 
-  <h2 class="section">Travel</h2>
+  <h2 class="section" id="travel">Travel</h2>
   <p class="section-note">Trip tools from our travel side.</p>
   <div class="grid">
     <div class="card">
@@ -99,37 +106,37 @@
       <span class="tag">Beauty</span>
       <h3>Luxeviora</h3>
       <p>Beauty picks for a polished, put-together look, from skincare to finishing touches.</p>
-      <a class="shop pending" href="#" data-brand="luxeviora">Link coming</a>
+      <a class="shop" href="https://luxeviora.sjv.io/VOExWa" data-brand="luxeviora">Shop Luxeviora</a>
     </div>
     <div class="card">
       <span class="tag">Beauty</span>
       <h3>et al. Beauty Collective</h3>
       <p>Makeup and complexion picks made to wear light and look natural on the skin.</p>
-      <a class="shop pending" href="#" data-brand="et-al-beauty-collective">Link coming</a>
+      <a class="shop" href="https://iiaa.pxf.io/zzExke" data-brand="et-al-beauty-collective">Shop et al. Beauty Collective</a>
     </div>
     <div class="card">
       <span class="tag">Beauty</span>
       <h3>Opalescence Whitening</h3>
       <p>At-home teeth-whitening picks for a brighter-looking smile.</p>
-      <a class="shop pending" href="#" data-brand="opalescence-whitening">Link coming</a>
+      <a class="shop" href="https://opalescence.sjv.io/2REa3g" data-brand="opalescence-whitening">Shop Opalescence Whitening</a>
     </div>
     <div class="card">
       <span class="tag">Beauty</span>
       <h3>L'ANZA</h3>
       <p>Salon hair care picks for hair that looks smooth, shiny, and styled.</p>
-      <a class="shop pending" href="#" data-brand="lanza">Link coming</a>
+      <a class="shop" href="https://lanza.pxf.io/4abGYM" data-brand="lanza">Shop L'ANZA</a>
     </div>
     <div class="card">
       <span class="tag">Beauty</span>
       <h3>SKINTIFIC</h3>
       <p>Skincare picks for skin that looks fresh, even, and well cared for.</p>
-      <a class="shop pending" href="#" data-brand="skintific">Link coming</a>
+      <a class="shop" href="https://skintific.sjv.io/YV6Rxm" data-brand="skintific">Shop SKINTIFIC</a>
     </div>
     <div class="card">
       <span class="tag">Beauty</span>
       <h3>Plantifique</h3>
       <p>Plant-inspired skincare and self-care picks for a clean, fresh-faced look.</p>
-      <a class="shop pending" href="#" data-brand="plantifique">Link coming</a>
+      <a class="shop" href="https://plantifique.sjv.io/KB10AA" data-brand="plantifique">Shop Plantifique</a>
     </div>
   </div>
 
@@ -140,25 +147,25 @@
       <span class="tag">Travel</span>
       <h3>Zenhotels / Emerging Travel</h3>
       <p>Hotel bookings around the world through Zenhotels by Emerging Travel.</p>
-      <a class="shop pending" href="#" data-brand="zenhotels">Link coming</a>
+      <a class="shop" href="https://emergingtravelinc.pxf.io/L0VKqL" data-brand="zenhotels">Book with Zenhotels</a>
     </div>
     <div class="card">
       <span class="tag">Travel</span>
       <h3>Tours4fun</h3>
       <p>Guided tours, day trips, and vacation packages through Tours4fun.</p>
-      <a class="shop pending" href="#" data-brand="tours4fun">Link coming</a>
+      <a class="shop" href="https://easygoinc.pxf.io/xJWL3d" data-brand="tours4fun">Book with Tours4fun</a>
     </div>
     <div class="card">
       <span class="tag">Travel</span>
       <h3>Kampgrounds of America</h3>
       <p>Campground stays — tent sites, cabins, and RV spots — through Kampgrounds of America (KOA).</p>
-      <a class="shop pending" href="#" data-brand="kampgrounds-of-america">Link coming</a>
+      <a class="shop" href="https://kampgroundsofamerica.onepath.io/jRke3v" data-brand="kampgrounds-of-america">Book with KOA</a>
     </div>
     <div class="card">
       <span class="tag">Travel</span>
       <h3>QEEQ</h3>
       <p>Car rental bookings through QEEQ, with pickup locations worldwide.</p>
-      <a class="shop pending" href="#" data-brand="qeeq">Link coming</a>
+      <a class="shop" href="https://qeeq.pxf.io/qWJz35" data-brand="qeeq">Book with QEEQ</a>
     </div>
   </div>
 
@@ -169,61 +176,61 @@
       <span class="tag">Beauty</span>
       <h3>Vykee</h3>
       <p>Beauty picks for a polished everyday look, all in one place.</p>
-      <a class="shop pending" href="#" data-brand="vykee">Link coming</a>
+      <a class="shop" href="https://vykeenutrition.pxf.io/9VRL30" data-brand="vykee">Shop Vykee</a>
     </div>
     <div class="card">
       <span class="tag">Beauty</span>
       <h3>Kizen</h3>
       <p>Beauty and personal care picks for a clean, well-kept look.</p>
-      <a class="shop pending" href="#" data-brand="kizen">Link coming</a>
+      <a class="shop" href="https://kizen.pxf.io/k4eOXn" data-brand="kizen">Shop Kizen</a>
     </div>
     <div class="card">
       <span class="tag">Beauty</span>
       <h3>Smile Tabs</h3>
       <p>Toothpaste tabs and smile-care picks for a clean, fresh feel.</p>
-      <a class="shop pending" href="#" data-brand="smile-tabs">Link coming</a>
+      <a class="shop" href="https://smiletabs.pxf.io/aNqOkb" data-brand="smile-tabs">Shop Smile Tabs</a>
     </div>
     <div class="card">
       <span class="tag">Beauty</span>
       <h3>Icon Skincare</h3>
       <p>Skincare picks for skin that looks smooth, fresh, and camera-ready.</p>
-      <a class="shop pending" href="#" data-brand="icon-skincare">Link coming</a>
+      <a class="shop" href="https://iconskincare.sjv.io/1G093a" data-brand="icon-skincare">Shop Icon Skincare</a>
     </div>
     <div class="card">
       <span class="tag">Beauty</span>
       <h3>Conserving Beauty</h3>
       <p>Beauty picks designed with conservation in mind, for a fresh-faced look.</p>
-      <a class="shop pending" href="#" data-brand="conserving-beauty">Link coming</a>
+      <a class="shop" href="https://conserving-beauty.pxf.io/gRjOKO" data-brand="conserving-beauty">Shop Conserving Beauty</a>
     </div>
     <div class="card">
       <span class="tag">Wellness</span>
       <h3>Connect Pelvic Floor Fitness</h3>
       <p>Pelvic floor fitness products and programs from Connect.</p>
-      <a class="shop pending" href="#" data-brand="connect-pelvic-floor-fitness">Link coming</a>
+      <a class="shop" href="https://goto.connectpelvicfloorfitness.com/0GW97P" data-brand="connect-pelvic-floor-fitness">Learn more</a>
     </div>
     <div class="card">
       <span class="tag">Beauty</span>
       <h3>Musely</h3>
       <p>Skincare picks for skin that looks clear, even, and photo-ready.</p>
-      <a class="shop pending" href="#" data-brand="musely">Link coming</a>
+      <a class="shop" href="https://musely.pxf.io/n4GX3o" data-brand="musely">Shop Musely</a>
     </div>
     <div class="card">
       <span class="tag">Beauty</span>
       <h3>Purdori</h3>
       <p>Skincare picks for a calm, fresh look, morning and night.</p>
-      <a class="shop pending" href="#" data-brand="purdori">Link coming</a>
+      <a class="shop" href="https://purdori.sjv.io/6k0y9V" data-brand="purdori">Shop Purdori</a>
     </div>
     <div class="card">
       <span class="tag">Beauty</span>
       <h3>Seoul Beauty Club</h3>
       <p>K-beauty skincare and makeup picks for a glowing, polished look.</p>
-      <a class="shop pending" href="#" data-brand="seoul-beauty-club">Link coming</a>
+      <a class="shop" href="https://seoulbeautyclub.pxf.io/4abGDM" data-brand="seoul-beauty-club">Shop Seoul Beauty Club</a>
     </div>
     <div class="card">
       <span class="tag">Beauty</span>
       <h3>Standard Procedure</h3>
       <p>Sun and body care picks from the Australian label Standard Procedure.</p>
-      <a class="shop pending" href="#" data-brand="standard-procedure">Link coming</a>
+      <a class="shop" href="https://standardprocedure.pxf.io/MKJAX3" data-brand="standard-procedure">Shop Standard Procedure</a>
     </div>
   </div>
 
@@ -234,31 +241,32 @@
       <span class="tag">Travel</span>
       <h3>Live How You Want Vegas</h3>
       <p>Las Vegas stays and experiences, booked through Live How You Want Vegas.</p>
-      <a class="shop pending" href="#" data-brand="live-how-you-want-vegas">Link coming</a>
+      <a class="shop" href="https://livehowyouwantvegasllc.pxf.io/rEZarQ" data-brand="live-how-you-want-vegas">Book with Live How You Want</a>
     </div>
     <div class="card">
       <span class="tag">Travel</span>
       <h3>TDY Rentals</h3>
       <p>Extended-stay and temporary housing rentals through TDY Rentals.</p>
-      <a class="shop pending" href="#" data-brand="tdy-rentals">Link coming</a>
+      <a class="shop" href="https://go.tdyrentals.com/aNqOVW" data-brand="tdy-rentals">Book with TDY Rentals</a>
     </div>
     <div class="card">
       <span class="tag">Travel</span>
       <h3>Proper Insurance</h3>
       <p>Insurance quotes for short-term and vacation rentals through Proper Insurance.</p>
-      <a class="shop pending" href="#" data-brand="proper-insurance">Link coming</a>
+      <a class="shop" href="https://properinsurance.sjv.io/JkGKXR" data-brand="proper-insurance">Get a quote with Proper Insurance</a>
     </div>
     <div class="card">
       <span class="tag">Travel</span>
       <h3>Ezee Flights</h3>
       <p>Flight bookings through Ezee Flights.</p>
-      <a class="shop pending" href="#" data-brand="ezee-flights">Link coming</a>
+      <a class="shop" href="https://ezeeflightsllc.pxf.io/gRjOBr" data-brand="ezee-flights">Book with Ezee Flights</a>
     </div>
     <div class="card">
       <span class="tag">Travel</span>
       <h3>OneTravel / CheapOair</h3>
       <p>Flight and hotel bookings through OneTravel and CheapOair.</p>
-      <a class="shop pending" href="#" data-brand="onetravel-cheapoair">Link coming</a>
+      <a class="shop" href="https://onetravel.z4fp8q.net/0GW9oM" data-brand="onetravel">Book with OneTravel</a>
+      <a class="shop" href="https://cheapoair.pxf.io/7X2aqA" data-brand="cheapoair">Book with CheapOair</a>
     </div>
   </div>
 </main>
