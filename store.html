@@ -42,6 +42,8 @@
   .catbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;background:var(--blue);padding:12px 10px}
   .catbar a{color:#fff;text-decoration:none;font-size:1.05rem;font-weight:bold;padding:9px 18px;border:2px solid #fff;border-radius:10px;background:var(--navy2)}
   .catbar a:hover{background:var(--blue-bright)}
+  #visit-counter{position:absolute;top:10px;left:12px;background:var(--card);border:2px solid var(--border);border-radius:8px;padding:6px 12px;font-size:.9rem;color:var(--muted);z-index:10}
+  #visit-counter span{color:var(--text);font-weight:bold}
   footer{text-align:center;color:var(--muted);padding:26px 16px;border-top:2px solid var(--blue);font-size:1rem}
   footer a{color:var(--blue-bright)}
 </style>
@@ -57,6 +59,7 @@ pintrk('page');
 <!-- end Pinterest Tag -->
 </head>
 <body>
+<div id="visit-counter">Page visits: <span id="visit-count">&hellip;</span></div>
 <header>
   <h1>PRAVONIX <span class="ai">AI</span> STORE</h1>
   <p>Building a better world for tomorrow.</p>
@@ -72,6 +75,17 @@ pintrk('page');
 </div>
 <main>
   <p class="intro">Our picks, all in one place. Every product below links straight to the brand through our page — you shop, we may earn a commission at no extra cost to you.</p>
+
+  <h2 class="section" id="playbook">10K Playbook</h2>
+  <p class="section-note">Tim's own course, from his own run on TikTok.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Pravonix AI</span>
+      <h3>10K Playbook</h3>
+      <p>The method Tim used to grow his TikTok from 500 followers to 10K in under 21 days, pulling 225K views along the way — his own system, written down. $4.99, one time.</p>
+      <a class="shop" href="https://www.paypal.com/ncp/payment/TUEM9A2B92LME">Get the 10K Playbook — $4.99</a>
+    </div>
+  </div>
 
   <h2 class="section" id="walmart">Walmart Hot Picks</h2>
   <p class="section-note">The hottest sellers at Walmart right now — these top spots stay open for the biggest movers.</p>
@@ -313,7 +327,6 @@ pintrk('page');
 </main>
 <footer>
   Pravonix AI LLC — <a href="index.html">pravonixai.com</a>
-  <div style="margin-top:8px;font-size:.95rem;">Page visits: <span id="visit-count">&hellip;</span></div>
 </footer>
 <script>
 fetch('https://abacus.jasoncameron.dev/hit/pravonixai/store-visits')
