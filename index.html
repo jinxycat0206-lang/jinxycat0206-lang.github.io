@@ -83,7 +83,7 @@ html[data-theme="light"] .theme-bar{background:#16181a;color:#f2efe9}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--amber)}
 h1{font-family:Archivo,sans-serif;font-weight:900;line-height:.92;letter-spacing:-.02em;font-size:clamp(44px,9vw,84px);margin:12px 0 10px;text-transform:uppercase}
 h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-.lede{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:640px;margin:0}
+.lede{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:640px;margin:0 auto;text-align:center}
 .lede strong{color:var(--ink)}
 .hero-img{margin:22px 0 0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0b0d0f}
 .hero-img img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
@@ -415,15 +415,15 @@ html[data-theme="light"] .code-line{background:#16181a}
 footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--faint);font-size:12.5px;font-family:"IBM Plex Mono",monospace}
 
 /* ===== Pravonix AI — Build 009 additions (010 below) ===== */
-.brandbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:18px 0 4px}
-.logo-lockup{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;min-width:0;max-width:100%}
+.brandbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;padding:18px 0 4px;text-align:center}
+.logo-lockup{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:center;min-width:0;max-width:100%}
 .logo-mark{width:72px;height:72px;flex:none}
-.logo-word{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(50px,8.5vw,80px);letter-spacing:.04em;line-height:.95;text-transform:uppercase;min-width:0;overflow-wrap:break-word;color:#002e93;text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff;animation:wordGlow 2.6s ease-in-out infinite}
+.logo-word{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(50px,8.5vw,80px);letter-spacing:.04em;line-height:.95;text-transform:uppercase;text-align:center;min-width:0;overflow-wrap:break-word;color:#002e93;text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff;animation:wordGlow 2.6s ease-in-out infinite}
 @keyframes wordGlow{0%,100%{text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,0 0 6px rgba(96,165,250,.35),0 0 18px rgba(59,130,246,.22)}50%{text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,0 0 14px rgba(96,165,250,.9),0 0 34px rgba(59,130,246,.55),0 0 56px rgba(37,99,235,.35)}}
 @media (prefers-reduced-motion: reduce){.logo-word{animation:none}}
 .sec-head .star-top{align-self:flex-start;margin-top:6px}
 @media(max-width:480px){.logo-mark{width:52px;height:52px}.logo-word{font-size:clamp(38px,10.5vw,52px)}.logo-word small{letter-spacing:.22em}}
-@media(max-width:340px){.logo-lockup{flex-direction:column;align-items:flex-start;gap:10px}}
+@media(max-width:340px){.logo-lockup{flex-direction:column;align-items:center;gap:10px}}
 .logo-word small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:11px;letter-spacing:.32em;color:var(--amber);margin-top:6px;text-transform:uppercase}
 .brand-note{max-width:360px;color:var(--muted);font-size:14px;margin:0}
 .brand-note strong{color:var(--ink)}
@@ -1369,32 +1369,41 @@ pintrk('page');
 
   <!-- PRAVONIX AI SERVICES -->
   <section id="services">
-    <!-- EMAIL ANSWERING SERVICE — PRICED (Build 027) -->
+    <!-- PRAVONIX AI ANSWERING — BASIC + PRO (staged Dec 25, 2026; replaces Build 027 $25.99 Email Answering) -->
     <div class="mailprice-panel" id="emailAnswering">
       <div class="eyebrow">For business</div>
-      <h3>✉️ Your business email, answered — $25.99 a month.</h3>
-      <p>Email Answering for a business inbox: <strong>we watch your business email and answer it for you.</strong> Routine questions get answered the same day, in your own way of talking. Anything with money, a promise, or a hard call in it is <strong>held for your OK before it sends</strong> — nothing free-styled on the things that matter. One flat monthly price for business. No per-email charges, no contract.</p>
+      <h3>✉️ Pravonix AI Answering — your email and your phones, answered.</h3>
+      <p>Pravonix AI Answering for your business: <strong>Kayla answers your email — and, on Pro, your phone calls too</strong> — in your own way of talking, and <strong>books appointments for you</strong>. Anything with money, a promise, or a hard call in it is <strong>held for your OK before it sends</strong> — nothing free-styled on the things that matter. Two flat monthly plans. No per-email or per-call charges, no contract.</p>
       <div class="mp-card">
         <div class="mp-split">
+          <div class="mp-option">
+            <span class="mp-option-label">Basic — email + appointments</span>
+            <div><span class="mp-price">$18.99</span><span class="mp-per">/ month · per business</span></div>
+            <p><b>Email answering and appointment booking — no phone calls.</b> Kayla answers your business email and books your appointments, so no customer is left waiting on a reply.</p>
+            <p><a class="mp-buy-btn" href="https://www.paypal.com/ncp/payment/WYTB5RER6ZFAS" target="_blank" rel="noopener">Buy Basic on PayPal →</a></p>
+          </div>
           <div class="mp-option mp-option-business">
-            <span class="mp-option-label">Business inbox</span>
-            <div><span class="mp-price">$25.99</span><span class="mp-per">/ month · per business inbox</span></div>
-            <p>The paid Email Answering service — <b>for a business inbox only</b>, at one flat monthly price per inbox.</p>
+            <span class="mp-option-label">Pro — email + phone calls</span>
+            <div><span class="mp-price">$59.99</span><span class="mp-per">/ month · per business</span></div>
+            <p><b>Everything in Basic, plus your phones answered.</b> Kayla answers your email <b>and</b> your phone calls, and books appointments right onto your <b>Google Calendar</b>.</p>
+            <p><a class="mp-buy-btn" href="https://www.paypal.com/ncp/payment/EASHTMQ7RTMCC" target="_blank" rel="noopener">Buy Pro on PayPal →</a></p>
           </div>
         </div>
         <ul class="spec-list">
-          <li><span><b>One business inbox, fully covered:</b> every email that comes in gets read, sorted, and answered or queued for the customer's OK</span></li>
+          <li><span><b>Your email, fully covered:</b> every email that comes in gets read, sorted, and answered or queued for the customer's OK</span></li>
+          <li><span><b>Appointments booked:</b> Kayla books them for you — on Pro, they land right on your Google Calendar</span></li>
+          <li><span><b>Phone calls answered on Pro:</b> Kayla picks up, answers questions, takes messages, and books — no call lands in voicemail</span></li>
           <li><span><b>Spam never gets an answer:</b> junk is filtered out and never replied to — only real people get real replies</span></li>
           <li><span><b>A morning rundown:</b> what came in, what she answered, and what's waiting on the customer — in one short summary</span></li>
           <li><span><b>Month to month:</b> cancel any time. The price a customer starts at is the price they keep</span></li>
         </ul>
       </div>
+      <!-- PayPal links wired Dec 26, 2026: Basic $18.99 = WYTB5RER6ZFAS, Pro $59.99 = EASHTMQ7RTMCC (buttons inside each plan option above). The old $25.99 link FHEML5L2X7YNU is no longer used on this page. -->
       <div class="mp-buy-row">
-        <a class="mp-buy-btn" href="https://www.paypal.com/ncp/payment/FHEML5L2X7YNU" target="_blank" rel="noopener">Buy Email Answering for Business — $25.99/month on PayPal →</a>
-        <span class="mp-buy-note"><b>Checkout is live on PayPal — for a business inbox.</b> Tap Buy and PayPal handles the payment — month to month, cancel any time, and the price you start at is the price you keep.</span>
+        <span class="mp-buy-note"><b>Checkout is on PayPal.</b> Tap Buy on your plan above and PayPal handles the payment — month to month, cancel any time. Not sure which plan fits? Email <b>pravonixai@outlook.com</b> and we'll set you up on the right one.</span>
       </div>
-      <div class="mp-math"><b>The math is simple:</b> this service runs on its own dedicated phone line — and <b>one business customer at $25.99 a month covers that whole line</b>. Every customer after the first is money ahead. When the customer list outgrows one line, the next line gets added and pays for itself the same way: one customer covers it.</div>
-      <p class="priv-note">Paying runs through the PayPal button above — the same way Pravonix AI takes payment for its other products, using the PayPal payment link made for this service at this price. The service opens when Pravonix launches: everything goes live on one day.</p>
+      <div class="mp-math"><b>The math is simple:</b> one flat monthly price covers the answering — <b>no per-email charges, no per-call charges, no contract</b>. A customer who gets a fast answer instead of a missed call or a day-old email is a customer who comes back.</div>
+      <p class="priv-note">Paying runs through the PayPal buttons above — the same way Pravonix AI takes payment for its other products. Questions on either plan — email <b style="color:var(--ink)">pravonixai@outlook.com</b> and the details get set with you before anything is charged.</p>
     </div>
 
     <!-- CROSS-SELL — MORE FROM PRAVONIX AI (Build 028) -->
